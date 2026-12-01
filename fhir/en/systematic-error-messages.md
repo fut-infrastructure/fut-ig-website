@@ -1,4 +1,4 @@
-# Systematic Error Messages - eHealth Infrastructure v11.0.5
+# Systematic Error Messages - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Systematic Error Messages**
@@ -18,14 +18,14 @@
 * `GENERAL_FIELD_ACCESS_FAILURE`: Failed to access field: %s
 * `GENERAL_FIELD_COMPARE_FAILURE`: Failed to compare field: %s
 
-#### ehealth-actionguidanceview
+### ehealth-actionguidanceview
 
 * `ACTIONGUIDANCEVIEW_ILLEGAL_CONTENT_SIZE`: Size of content is greater than the max allowed size. Content size: %s, max size: %s
 * `ACTIONGUIDANCEVIEW_ILLEGAL_STATUS_CHANGE`: Illegal status change for action_guidance or view from %s and to %s
 * `ACTIONGUIDANCEVIEW_ILLEGAL_CHANGE_OF_ELEMENTS`: Illegal element change in either EHealthActonGuidance or EhealthView. If status is equal to Active or Retired, only the following elements can be changed (Recommendation, IntendedAudience, useContext, modifierrole and status). The following differences were found when updating existing resource with id %s: %s.
 * `ACTIONGUIDANCEVIEW_ILLEGAL_PROFILE_CHANGE`: Illegal profile change for resource with id %s: existing profile %s, update profile %s.
 
-#### ehealth-activitydefinition
+### ehealth-activitydefinition
 
 * `ACTIVITYDEFINITION_UPDATE_ALLOWED_FOR_STATUS`: Update is only allowed for ActivityDefinition with status: %s or %s, otherwise, only useContext can be modified. The following differences were found when updating existing resource with id %s: %s.
 * `ACTIVITYDEFINITION_UPDATE_ALLOWED_FOR_USECONTEXT_STATUS`: Updating ActivityDefinition with/to status %s is not allowed when modifying fields other than useContext. The following differences were found when updating existing resource with id %s: %s.
@@ -47,11 +47,11 @@
 * `ACTIVITYDEFINITION_CREATE_MODIFIER_ROLE_OWNER_MANDATORY`: Modifier role owner is mandatory
 * `ACTIVITYDEFINITION_BODYSITE_MISMATCH`: Body Site mismatch: Codes in .bodysite [%s] must match body-site codes in .useContext [%s]
 
-#### ehealth-appointment
+### ehealth-appointment
 
 * `APPOINTMENT_LISTENER_APPOINTMENT_MISSING_CAREPLAN`: Appointment has no CarePlan
 
-#### ehealth-assembler
+### ehealth-assembler
 
 * `ASSEMBLER_QRD_FOUND_NON_OR_SEVERAL_MATCHES_FOR_QFDD_DOCUMENT_REFERENCE`: Found non or more than 1 match for QFDD DocumentReference. Identifier: system: %s, value: %s.
 * `ASSEMBLER_QRD_NOT_ABLE_TO_DETERMINE_QFDD_REFERENCE`: Not able to determine QFDD reference from questionnaire.identifier. Non or more than 1 identifier system starting with 'urn:oid'. Questionnaire: %s.
@@ -65,12 +65,12 @@
 * `ASSEMBLER_APD_MISSING_PATIENT_CPR`: Patient has no CPR number
 * `ASSEMBLER_PHMR_UNKNOWN_AUTHOR_TYPE`: Unknown author type:
 
-#### ehealth-assigned
+### ehealth-assigned
 
 * `ASSIGNED_MATERIAL_COUNT_DOCUMENT_REFERENCE_PARAMETER_MANDATORY`: The 'ehealth-documentReference' parameter is mandatory and must refer to a general-material DocumentReference from the Plan service
 * `ASSIGNED_MATERIAL_COUNT_STATUS_PARAMETER_MANDATORY`: The 'status' parameter is mandatory
 
-#### ehealth-careplan
+### ehealth-careplan
 
 * `CAREPLAN_APPLY_NO_PLANDEFINITION`: There is no PlanDefinition with id %s
 * `CAREPLAN_APPLY_NOT_ACTIVE_PLANDEFINITION`: The apply operation can only be performed on Plandefinitions with status "active"
@@ -91,24 +91,24 @@
  
 * `CAREPLAN_SERVICEREQUEST_PERFORMER_RELATED_PERSON_PATIENT_MISMATCH`: ServiceRequest.performer refers to RelatedPerson %s with patient %s, which differs from ServiceRequest.subject %s
 
-#### ehealth-careteam
+### ehealth-careteam
 
 * `CARETEAM_GENERAL_EXTERNAL_SECURITY_TOKEN_CARETEAM_IDENTIFIER_SYSTEM_IS_MISSING`: The CareTeam must contain an identifier using system "urn:ietf:rfc:3986"
 
-#### ehealth-cda
+### ehealth-cda
 
 * `CDA_XML_VALIDATION_FAILED`: Validation of the CDA XML failed: %s
 
-#### ehealth-clinical
+### ehealth-clinical
 
 * `CLINICAL_IMPRESSION_VALIDATION_STATE_FINDING_CODE_NOT_ALLOWED`: Invalidation/Invalidation Retraction finding code is not allowed for ClinicalImpression outside custom operation.
 * `CLINICAL_IMPRESSION_MEASUREMENT_VALIDITY_UPDATED_CODE_REQUIRED`: ClinicalImpressions for Invalidation/Invalidation Retraction must have ClinicalImpression.code=MeasurementValidityUpdated
 
-#### ehealth-codesystem
+### ehealth-codesystem
 
 * `CODESYSTEM_CONCEPT_CHANGE_NOT_ALLOWED_WHEN_ACTIVE`: Not allowed to remove or update concept when status is active.
 
-#### ehealth-communicationrequest
+### ehealth-communicationrequest
 
 * `COMMUNICATIONREQUEST_CONTEXT_NOT_MATCHING_SERVICEREQUEST`: The context for the CommunicationRequest: %s does not match the context of the referenced ServiceRequest: %s
 * `COMMUNICATIONREQUEST_SUBJECT_NOT_MATCHING_RECIPIENT`: Patient recipient: %s does not match the subject: %s
@@ -116,15 +116,15 @@
 * `COMMUNICATIONREQUEST_EXCACTLY_ONE_RECIPIENT_SEARCHPRARAM`: Exactly one recipient search parameter required
 * `COMMUNICATIONREQUEST_NO_SYSTEM_TAGS_WITHOUT_EOC`: CommunicationRequest must have a system tags when referencing an EpisodeOfCare
 
-#### ehealth-context
+### ehealth-context
 
 * `CONTEXT_VALIDATION_EPISODEOFCARE_EXCEPTION`: Episode of care does not match the security token context
 
-#### ehealth-definition
+### ehealth-definition
 
 * `DEFINITION_WITHOUT_SELF_TREATMENT_TOPIC`: %s has to be with self-treatment topic
 
-#### ehealth-device
+### ehealth-device
 
 * `DEVICE_WRITE_WRONG_PATIENT_CONTEXT`: User with patient context can only read devices that has been issued to the patient
 * `DEVICE_WRITE_WRONG_ORGANIZATION_CONTEXT`: User must be logged into the organization that is the owner of the device
@@ -134,7 +134,7 @@
 * `DEVICE_WRITE_NON_PRIVATELY_OWNED`: Patient user can only create/update privately owned devices
 * `DEVICE_USE_STATEMENT_MISSING_CONTEXT`: DeviceUseStatement.context must reference a valid CarePlan when referred Device is not smartphone.
 
-#### ehealth-document
+### ehealth-document
 
 * `DOCUMENT_REFERENCE_MISSING_URL`: DocumentReference to update must contain an URL identifying the content.
 * `DOCUMENT_REFERENCE_CONTENT_MANDATORY`: DocumentReference for material must contain exactly one content
@@ -152,7 +152,7 @@
 * `DOCUMENT_QUERY_DOCUMENT_NOT_VALID_XML`: Retrieved document is not valid XML
 * `DOCUMENT_QUERY_REASON_NOT_PRESENT_WHEN_CONSENT_OVERRIDDEN`: Reason is mandatory when the consent is overridden
 
-#### ehealth-documentreference
+### ehealth-documentreference
 
 * `DOCUMENTREFERENCE_SUBJECT_REFER_TO_PATIENT`: It is not possible to set a patient as a subject for a Document reference
 * `DOCUMENTREFERENCE_EPISODEOFCARE_CONTEXT_ENCOUNTER`: DocumentReference for general material must not contain references to EpisodeOfCare in context.encounter
@@ -167,7 +167,7 @@
 * `DOCUMENTREFERENCE_INVALID_CITIZEN_SPECIFIC_DATA`: When the content is patient-specific material, either an internal content URL or data must be provided
 * `DOCUMENTREFERENCE_NOT_CITIZEN_SPECIFIC`: Patient-specific material must use the correct category code, but is: %s
 
-#### ehealth-episodeofcare
+### ehealth-episodeofcare
 
 * `EPISODEOFCARE_CREATE_WRONG_EOC_COUNT`: Bundle has to contain only one Episode of Care
 * `EPISODEOFCARE_CREATE_UNSUPPORTED_RESOURCE_TYPE`: Bundle contains unsupported resource type
@@ -197,7 +197,7 @@
 * `EPISODEOFCARE_MANAGING_ORGANIZATION_CONTINUITY_GAP`: Data controller assignments must be continuous; the resulting periods leave a gap with no active data controller
 * `EPISODEOFCARE_MANAGING_ORGANIZATION_REQUIRED`: An EpisodeOfCare must have at least one data controller (ehealth-managing-organization)
 
-#### ehealth-library
+### ehealth-library
 
 * `LIBRARY_EVALUATE_NO_INPUT_PARAMETER`: An input parameter of type Parameters should be provided.
 * `LIBRARY_EVALUATE_INCORRECT_INPUT_PARAMETER`: Input parameter 'parameters' should contain exactly one resource of type QuestionnaireResponse, Observation or Media.
@@ -225,7 +225,7 @@
 * `LIBRARY_EVALUATE_DATE_FILTER_EMPTY`: DateFilter path is empty. Historical data will not be processed for library %s
 * `LIBRARY_EVALUATE_INCORRECT_REFERENCE_TARGETED_BY_AGGREGATING_PROVENANCE`: Reference %s targeted by aggregating Provenance should be of type QuestionnaireResponse, Observation or Media.
 
-#### ehealth-material
+### ehealth-material
 
 * `MATERIAL_COMMUNICATION_MISSING_PAYLOAD`: Expected a single payload entry on MaterialCommunication, but it is missing.
 * `MATERIAL_COMMUNICATION_MISSING_EPISODE_OF_CARE`: Missing EpisodeOfCare reference on MaterialCommunication
@@ -236,7 +236,7 @@
 * `MATERIAL_COMMUNICATION_UPDATE_NOT_ALLOWED_FOR_FIELD`: MaterialCommunication does not allow update operations with changes for field: %s
 * `MATERIAL_COMMUNICATION_SUBJECT_AND_RECIPIENT_MISMATCH`: MaterialCommunication subject must also be the recipient.
 
-#### ehealth-measurement
+### ehealth-measurement
 
 * `MEASUREMENT_SEARCHMEASUREMENT_PERIOD_NOT_SPECIFIED`: Period must be specified
 * `MEASUREMENT_SEARCHMEASUREMENT_PATIENT_AND_EPISODE_NOT_SPECIFIED`: At least patient or episodeOfCare must be specified
@@ -287,11 +287,11 @@
 * `MEASUREMENT_GET_THUMBNAIL_DATA_NOT_SUPPORTED`: Media thumbnail data for id %s is not supported
 * `MEASUREMENT_SUBMITMEASUREMENT_INVALID_STATUS`: Measurement status %s is invalid. Status must be %s for measurement of type %s
 
-#### ehealth-observation
+### ehealth-observation
 
 * `OBSERVATION_MEDIA_NOT_SUPPORTED_MESSAGE`: Measurement was of media type. This was not translated to an observation since it is not supported in FHIR
 
-#### ehealth-organization
+### ehealth-organization
 
 * `ORGANIZATION_SOURCE_MUST_BE_MANUAL`: The operation can only be performed for Organization with source "manual"
 * `ORGANIZATION_IDENTIFIER_MUST_BE_SSL_WHEN_SOURCE_MANUAL`: The operation can only be performed for SSL Organizations when the source is "manual"
@@ -306,7 +306,7 @@
 * `ORGANIZATION_NOT_FOUND`: No Organization could be found for the ProviderNumber: %s
 * `ORGANIZATION_INVALID_PROVIDER_NUMBER`: Invalid ProviderNumber: %s
 
-#### ehealth-plandefinition
+### ehealth-plandefinition
 
 * `PLANDEFINITION_UPDATE_ALLOWED_FOR_STATUS`: Update is only allowed for PlanDefinition with status: %s or %s, otherwise, only useContext can be modified. The following differences were found when updating existing resource with id %s: %s.
 * `PLANDEFINITION_UPDATE_ALLOWED_FOR_USECONTEXT_STATUS`: Updating PlanDefinition with/to status %s is not allowed when modifying fields other than useContext. The following differences were found when updating existing resource with id %s: %s.
@@ -318,18 +318,18 @@
 * `PLANDEFINITION_AGGREGATE_GROUP_ID_MANDATORY`: Aggregate group id is mandatory for the following resources: %s
 * `PLANDEFINITION_AGGREGATION_RULE_CONSTRAINTS`: There are aggregation rule constraints violations: %s
 
-#### ehealth-provenance
+### ehealth-provenance
 
 * `PROVENANCE_NO_READ_PRIVILEGE`: User must be logged in with the provenance read privilege
 * `PROVENANCE_NO_SEARCH_PRIVILEGE`: User must be logged in with the provenance search privilege
 * `PROVENANCE_SEARCH_DATA_NOT_MATCH_CONTEXT`: The target property should match to the episode of care in context
 
-#### ehealth-qfdd
+### ehealth-qfdd
 
 * `QFDD_DISPLAY_ITEM_MUST_HAVE_A_TEXT`: Display item must have a text. LinkId: %s
 * `QFDD_NARRATIVE_MISSING_EXTENSION_ERROR`: Information section does not have a rendering-xhtml extension. LinkId: %s
 
-#### ehealth-questionnaire
+### ehealth-questionnaire
 
 * `QUESTIONNAIRE_RESPONSE_EFFECTIVE_PERIOD_EMPTY_PERIOD`: QuestionnaireResponse cannot have an effectivePeriod without start or end DateTimeType.
 * `QUESTIONNAIRE_RESPONSE_EFFECTIVE_PERIOD_INVALID_DATETIME`: QuestionnaireResponse has invalid DateTimeType on effectivePeriod.%s, must have minutes, seconds or millis precision and must have a timezone.
@@ -346,7 +346,7 @@
 * `QUESTIONNAIRE_TERMINOLOGY_HELPER_CODE_SYSTEM_NOT_FOUND`: Code system not found for url: %s
 * `QUESTIONNAIRE_TERMINOLOGY_HELPER_CODE_SYSTEM_FOUND_MORE_THAN_ONE`: Found more than one code system for url: %s
 
-#### ehealth-questionnairelinkage
+### ehealth-questionnairelinkage
 
 * `QUESTIONNAIRELINKAGE_ILLEGAL_IDENTIFIER_CHANGE`: Illegal identifier change for QuestionnaireLinkage with id %s. The identifier is assigned by the server at creation and cannot be changed or removed.
 * `QUESTIONNAIRELINKAGE_ILLEGAL_STATUS_CHANGE`: Illegal status change for QuestionnaireLinkage from %s to %s
@@ -358,7 +358,7 @@
 * `QUESTIONNAIRELINKAGE_UNKNOWN_LINKID`: The linkId %s does not exist in Questionnaire %s.
 * `QUESTIONNAIRELINKAGE_ILLEGAL_USER_TYPE`: User type %s is not allowed to %s a QuestionnaireLinkage.
 
-#### ehealth-reporting
+### ehealth-reporting
 
 * `REPORTING_MISSING_INPUT_PARAMETER`: Parameter "%s" is mandatory for report "%s".
 * `REPORTING_REPORT_GENERATION_FAILED`: Report generation has failed
@@ -367,7 +367,7 @@
 * `REPORTING_EXECUTE_NOT_ALLOWED`: Asynchronous generation of the report is not allowed
 * `REPORTING_MUTUALLY_EXCLUSIVE_INPUT_PARAMETER`: Parameters "%s" and "%s" are mutually exclusive for report "%s".
 
-#### ehealth-security
+### ehealth-security
 
 * `SECURITY_TOKEN_CONTEXT_NOT_ALLOWED`: Security token context not allowed: %s
 * `SECURITY_TOKEN_INSUFFICIENT_PERMISSION`: Insufficient permission for %s for %s
@@ -387,15 +387,15 @@
 * `SECURITY_MANDATORY_RELATED_PERSON_PATIENTCONTEXT`: The RelatedPerson users patientContext must be explicitly assigned to the Task
 * `SECURITY_PARENT_AUTHORITY_MUST_BE_PERFORMER`: RelatedPerson with contextType parent_authority holder must be the performer
 
-#### ehealth-status
+### ehealth-status
 
 * `STATUS_SCHEDULE_IDENTICAL_TIME`: Multiple status changes may not be scheduled to be activated simultaneously
 
-#### ehealth-system
+### ehealth-system
 
 * `SYSTEM_TAG_UNEXPECTED_TAG`: Resource contains system tag(s), which do not match related resource.
 
-#### ehealth-task
+### ehealth-task
 
 * `TASK_INVESTIGATION_ITEM_REFERENCES_MUST_HAVE_VERSION_AND_VERSIONLESS`: Investigation references must have an item with version and one versionless
 * `TASK_RESTRICTION_CATEGORY_NONE_CANT_BE_COMBINED`: Restriction category 'None' can't be combined with others
@@ -420,7 +420,7 @@
 * `TASK_MEASUREMENT_VALIDITY_INVALID_PREVIOUS_EXPECTING_INVALIDATION`: Previous ClinicalImpression must be of type invalidation when trying to retract invalidation for measurement.
 * `TASK_MEASUREMENT_VALIDITY_MULTIPLE_PREVIOUS`: Unable to determine previous invalidation/invalidation retracted ClinicalImpression, due to finding multiple candidates for the Measurement.
 
-#### ehealth-transformation
+### ehealth-transformation
 
 * `TRANSFORMATION_DEPRECATE_DOCUMENT_CPR_DIDNT_MATCH`: Found document didn't match with CPR
 * `TRANSFORMATION_DEPRECATE_DOCUMENT_MORE_THAN_ONE_FOUND`: More than 1 DocumentReference with same master identifier found. The master identifier should be unique.
@@ -520,16 +520,16 @@
 * `TRANSFORMATION_XSD_CONFIGURATION_ERROR`: Error creating XSD transformer: %s
 * `TRANSFORMATION_APD_XML_MISSING`: Invalid input document reference, it must contain content with data of APD xml
 
-#### ehealth-upload
+### ehealth-upload
 
 * `UPLOAD_QFDD_MASTERIDENTIFIER_IS_ALREADY_IN_USE`: The masterIdentifier on the DocumentReference is not unique
 * `UPLOAD_QFDD_THE_ID_OF_THE_DOCUMENT_IS_NULL`: Missing Id in the QFDD.
 
-#### ehealth-use
+### ehealth-use
 
 * `USE_CONTEXT_VALIDATION_FAILED`: UseContext validation for %s failed: value code %s not found in %s ValueSet
 
-#### ehealth-versioning
+### ehealth-versioning
 
 * `VERSIONING_RESOURCE_MUST_BE_FROM_CURRENT_ENVIRONMENT`: Versioning validation error: Resource must be from current environment: %s.
 * `VERSIONING_MULTIPLE_DRAFTS_IN_BASE_NOT_ALLOWED`: Versioning validation error: Only one draft resource at a time is allowed per base.

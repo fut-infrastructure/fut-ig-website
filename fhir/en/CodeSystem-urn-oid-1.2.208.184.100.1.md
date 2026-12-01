@@ -1,4 +1,4 @@
-# MedCom Message Codes - eHealth Infrastructure v11.0.5
+# MedCom Message Codes - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:urn:oid:1.2.208.184.100.1 | *Version*:11.0.5 |
+| *Official URL*:urn:oid:1.2.208.184.100.1 | *Version*:11.0.6 |
 | Active as of 2019-04-10 | *Computable Name*:MedCom Message Codes |
 | *Other Identifiers:*OID:1.2.208.184.100.1 | |
 
@@ -42,7 +42,7 @@ This Code system is referenced in the definition of the following value sets:
     "system" : "urn:ietf:rfc:3986",
     "value" : "urn:oid:1.2.208.184.100.1"
   }],
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "MedCom Message Codes",
   "title" : "MedCom Message Codes",
   "status" : "active",

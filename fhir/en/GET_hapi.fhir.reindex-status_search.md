@@ -1,4 +1,4 @@
-# GET Hapi Fhir Reindex Status Search - eHealth Infrastructure v11.0.5
+# GET Hapi Fhir Reindex Status Search - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **GET Hapi Fhir Reindex Status Search**

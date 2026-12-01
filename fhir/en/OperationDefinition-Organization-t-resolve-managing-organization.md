@@ -1,4 +1,4 @@
-# Resolve managing organization (data controller) - eHealth Infrastructure v11.0.5
+# Resolve managing organization (data controller) - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/Organization-t-resolve-managing-organization | *Version*:11.0.5 |
-| Active as of 2026-11-16 | *Computable Name*:resolve-managing-organization |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/Organization-t-resolve-managing-organization | *Version*:11.0.6 |
+| Active as of 2026-12-01 | *Computable Name*:resolve-managing-organization |
 
  
 Given an organisation, returns the corresponding root authority (the GDPR data controller) by traversing the SOR / FK Organisation hierarchy upwards via Organization.partOf. 
@@ -33,12 +33,12 @@ The resolved authority Organization (a municipality or a region). An OperationOu
   "resourceType" : "OperationDefinition",
   "id" : "Organization-t-resolve-managing-organization",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/Organization-t-resolve-managing-organization",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "resolve-managing-organization",
   "title" : "Resolve managing organization (data controller)",
   "status" : "active",
   "kind" : "operation",
-  "date" : "2026-11-16T14:56:31+00:00",
+  "date" : "2026-12-01T08:48:26+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

@@ -1,4 +1,4 @@
-# POST Organization Get General Practitioner Info - eHealth Infrastructure v11.0.5
+# POST Organization Get General Practitioner Info - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **POST Organization Get General Practitioner Info**

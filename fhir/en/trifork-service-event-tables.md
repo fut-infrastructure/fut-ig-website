@@ -1,11 +1,11 @@
-# Trifork Service Event Tables - eHealth Infrastructure v11.0.5
+# Trifork Service Event Tables - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Trifork Service Event Tables**
 
 ## Trifork Service Event Tables
 
-#### Appointment Messages
+### Appointment Messages
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -14,7 +14,7 @@
 | EHealthSimpleEvent | created | ehealth-appointment | Generated when a GroupAppointment is created. |
 | EHealthSimpleEvent | updated | ehealth-appointment | Generated when a GroupAppointment is updated. |
 
-#### Communication Messages
+### Communication Messages
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -22,14 +22,14 @@
 | EHealthSimpleEvent | updated | ehealth-message | Generated when a Communication is updated. |
 | EHealthSimpleEvent | deleted | ehealth-message | Generated when a Communication is deleted. |
 
-#### Patient Messages
+### Patient Messages
 
 | | | | |
 | :--- | :--- | :--- | :--- |
 | EHealthSimpleEvent | created | ehealth-patient | Generated when a Patient is created. |
 | EHealthSimpleEvent | updated | ehealth-patient | Generated when a Patient is updated. |
 
-#### RelatedPerson Messages
+### RelatedPerson Messages
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -37,7 +37,7 @@
 | EHealthSimpleEvent | updated | ehealth-relatedperson | Generated when a RelatedPerson is updated. |
 | EHealthSimpleEvent | deleted | ehealth-relatedperson | Generated when a RelatedPerson is deleted. |
 
-#### Video Appointment Messages
+### Video Appointment Messages
 
 | | | | |
 | :--- | :--- | :--- | :--- |

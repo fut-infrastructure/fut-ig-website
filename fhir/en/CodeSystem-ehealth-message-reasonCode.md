@@ -1,4 +1,4 @@
-# Message ReasonCode - eHealth Infrastructure v11.0.5
+# Message ReasonCode - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/cs/message-reasonCode | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/cs/message-reasonCode | *Version*:11.0.6 |
 | Active as of 2022-12-07 | *Computable Name*:MessageReasonCode |
 
  
@@ -31,7 +31,7 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "ehealth-message-reasonCode",
   "url" : "http://ehealth.sundhed.dk/cs/message-reasonCode",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "MessageReasonCode",
   "title" : "Message ReasonCode",
   "status" : "active",

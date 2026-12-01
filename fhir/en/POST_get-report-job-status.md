@@ -1,4 +1,4 @@
-# POST Get Report Job Status - eHealth Infrastructure v11.0.5
+# POST Get Report Job Status - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **POST Get Report Job Status**

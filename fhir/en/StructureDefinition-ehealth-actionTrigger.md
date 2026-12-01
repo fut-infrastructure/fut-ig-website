@@ -1,4 +1,4 @@
-# Action Trigger - eHealth Infrastructure v11.0.5
+# Action Trigger - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-actionTrigger | *Version*:11.0.5 |
-| Active as of 2026-11-16 | *Computable Name*:ehealth-actionTrigger |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-actionTrigger | *Version*:11.0.6 |
+| Active as of 2026-12-01 | *Computable Name*:ehealth-actionTrigger |
 
 Defines a reaction along with its trigger conditions.
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-actionTri
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-actionTrigger",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-actionTrigger",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "ehealth-actionTrigger",
   "title" : "Action Trigger",
   "status" : "active",
-  "date" : "2026-11-16T14:56:31+00:00",
+  "date" : "2026-12-01T08:48:26+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

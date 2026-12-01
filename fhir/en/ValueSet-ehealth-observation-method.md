@@ -1,4 +1,4 @@
-# Observation Method - eHealth Infrastructure v11.0.5
+# Observation Method - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/observation-method | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/observation-method | *Version*:11.0.6 |
 | Active as of 2024-10-29 | *Computable Name*:ObservationMethod |
 
  
@@ -37,7 +37,7 @@ Identifies how an observation is acquired.
   "resourceType" : "ValueSet",
   "id" : "ehealth-observation-method",
   "url" : "http://ehealth.sundhed.dk/vs/observation-method",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "ObservationMethod",
   "title" : "Observation Method",
   "status" : "active",

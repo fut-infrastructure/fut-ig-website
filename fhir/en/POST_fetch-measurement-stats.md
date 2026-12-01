@@ -1,4 +1,4 @@
-# POST Fetch Measurement Stats - eHealth Infrastructure v11.0.5
+# POST Fetch Measurement Stats - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **POST Fetch Measurement Stats**

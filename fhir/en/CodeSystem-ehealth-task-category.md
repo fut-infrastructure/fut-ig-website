@@ -1,4 +1,4 @@
-# Task Category - eHealth Infrastructure v11.0.5
+# Task Category - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/cs/task-category | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/cs/task-category | *Version*:11.0.6 |
 | Active as of 2019-01-29 | *Computable Name*:TaskCategory |
 
  
@@ -32,7 +32,7 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "ehealth-task-category",
   "url" : "http://ehealth.sundhed.dk/cs/task-category",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "TaskCategory",
   "title" : "Task Category",
   "status" : "active",

@@ -1,4 +1,4 @@
-# POST Persist Login - eHealth Infrastructure v11.0.5
+# POST Persist Login - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **POST Persist Login**

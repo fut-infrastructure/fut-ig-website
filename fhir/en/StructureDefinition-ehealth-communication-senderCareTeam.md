@@ -1,4 +1,4 @@
-# Sender careteam - eHealth Infrastructure v11.0.5
+# Sender careteam - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-communication-senderCareTeam | *Version*:11.0.5 |
-| Active as of 2026-11-16 | *Computable Name*:ehealth-communication-senderCareTeam |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-communication-senderCareTeam | *Version*:11.0.6 |
+| Active as of 2026-12-01 | *Computable Name*:ehealth-communication-senderCareTeam |
 
 CareTeam that is a sender of a Communication
 
@@ -42,11 +42,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-communica
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-communication-senderCareTeam",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-communication-senderCareTeam",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "ehealth-communication-senderCareTeam",
   "title" : "Sender careteam",
   "status" : "active",
-  "date" : "2026-11-16T14:56:31+00:00",
+  "date" : "2026-12-01T08:48:26+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

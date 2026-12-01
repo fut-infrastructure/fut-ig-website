@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
-    <title>Ehealth Documentreference Search - eHealth Infrastructure v11.0.5</title>
+    <title>Ehealth Documentreference Search - eHealth Infrastructure v11.0.6</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -81,7 +81,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">eHealth Infrastructure</span>
             <br/>
-            <span style="display:inline-block;"><a name="l146">​</a>11.0.5 - 
+            <span style="display:inline-block;"><a name="l146">​</a>11.0.6 - 
 
 
 
@@ -126,7 +126,7 @@
     <a href="multitenancy.html">Multitenancy</a>
   </li>
   <li class="dropdown">
-    <a data-toggle="dropdown" href="#" class="dropdown-toggle">FHIR Artifacts
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">FHIR Artifacts
       <b class="caret"></b>
     </a>
     <ul class="dropdown-menu">
@@ -151,7 +151,7 @@
     <a href="terminology.html">Terminology</a>
   </li>
   <li class="dropdown">
-    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Events
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Events
       <b class="caret"></b>
     </a>
     <ul class="dropdown-menu">
@@ -167,7 +167,7 @@
     <a href="error-messages.html">Error Messsages</a>
   </li>
   <li class="dropdown">
-    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Capability Statements
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Capability Statements
       <b class="caret"></b>
     </a>
     <ul class="dropdown-menu">
@@ -250,7 +250,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-    <!-- ReleaseHeader --><p id="publish-box">This page is part of the FUT Infrastructure (v11.0.5: Release) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="http://ehealth.sundhed.dk/fhir/history.html">Directory of published versions</a></p>  <!-- EndReleaseHeader -->
+    <!-- ReleaseHeader --><p id="publish-box">This page is part of the FUT Infrastructure (v11.0.6: Release) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="http://ehealth.sundhed.dk/fhir/history.html">Directory of published versions</a></p>  <!-- EndReleaseHeader -->
   <h2>Ehealth Documentreference Search</h2>
   
 
@@ -266,11 +266,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
     <p>  <!-- white space is critical inside of capture --></p>
-<div>
-  <!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown. -->
-</div>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#search" id="markdown-toc-search">search</a></li>
+  <li><a href="#input" id="markdown-toc-input">Input</a></li>
+  <li><a href="#output" id="markdown-toc-output">Output</a></li>
+</ul>
 
-<h2 id="search">search</h2>
+</div>
+<h3 id="search">search</h3>
 
 <p>OPERATION: DocumentReference search</p>
 
@@ -278,7 +282,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>The operation implements the Document Responder actor of the ITI-67 Find Document References transaction of Integrating the Healthcare Enterprise (IHE) Mobile access to Health Documents (MHD) with XDS on FHIR option. The ITI-67 is described in <a href="https://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_MHD.pdf">IHE ITI Supplement MHD</a>.</p>
 
-<h2 id="input">Input</h2>
+<h3 id="input">Input</h3>
 <p>The name and definition of search parameters given below are elaborated in the Find Document References ITI-67 specification section <a href="https://profiles.ihe.net/ITI/MHD/ITI-67.html#23674121-query-search-parameters">3.67.4.1.2.1 Query Search Parameters</a>.</p>
 
 <p>In addition, there are two parameters related to the ability to perform break-the-glass querying (in Danish known as værdispring):</p>
@@ -288,7 +292,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><code class="language-plaintext highlighter-rouge">reason</code> is the user's rationale for choosing to override consents and it is mandatory when parameter <code class="language-plaintext highlighter-rouge">consentOverride</code> is set to true. The value is logged in the eHealth Infrastructure.</li>
 </ul>
 
-<h2 id="output">Output</h2>
+<h3 id="output">Output</h3>
 <p>When available to the requesting user, DocumentReference resources corresponding to found XDS document metadata are returned. Also returned in the Bundle is an OperationOutcome capturing any errors and warnings possibly returned with the document sharing response, whether those reflect a Success or PartialSuccess.</p>
 
 <p>In general, Coded values and identifiers in input must be stated using the url used in the eHealth Infrastructure. These are then automatically transformed to object identifier (OID) form for querying XDS. Similarly, OID in the XDS response is transformed automatically to url form in the output.</p>
@@ -450,8 +454,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
           IG &copy; 2021+ <a style="color:var(--footer-hyperlink-text-color)" href="http://ehealth.sundhed.dk">Den telemedicinske infrastruktur (eHealth Infrastructure)</a>.  
-          Package dk.ehealth.sundhed.fhir.ig.core#11.0.5 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
-          Generated <span title="Mon, Nov 16, 2026 14:56+0000">2026-11-16</span>
+          Package dk.ehealth.sundhed.fhir.ig.core#11.0.6 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated <span title="Tue, Dec 1, 2026 08:48+0000">2026-12-01</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)"></span>
               <!-- Template loads bootstrap/clipboard before jquery; re-run them now that jquery is loaded -->

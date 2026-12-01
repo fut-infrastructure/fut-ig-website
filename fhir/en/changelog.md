@@ -1,4 +1,4 @@
-# Changelog - eHealth Infrastructure v11.0.5
+# Changelog - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Changelog**
@@ -7,39 +7,45 @@
 
 This is the log of changes made to the eHealth Implementation Guide.
 
-## 11.0.5 (2026-11-16)
+### 11.0.6 (2026-11-27)
 
-### Code systems
+#### Resource/profile changes
+
+* Documented in the [ehealth-relatedperson](StructureDefinition-ehealth-relatedperson.md) introduction how a RelatedPerson carrying the reserved relationship codes `POWATT` or `PARAUTH` comes into existence, and clarified in both that introduction and the [ehealth-consent](StructureDefinition-ehealth-consent.md) introduction that the consent categories `PORPI` and `RPCTEOC` concern a related person assigned as performer of activities and are unrelated to those relationship codes.
+
+### 11.0.5 (2026-11-16)
+
+#### Code systems
 
 * Added danish designations to CodeSystem `http://ehealth.sundhed.dk/cs/plandefinition-recommendation`.
 * Added `FeedbackNeeded` (Need feedback to patient on submitted response) and `AssessmentNeeded` (Need assessment by practitioner) to CodeSystem `http://ehealth.sundhed.dk/cs/task-category`.
 
-## 11.0.4 (2026-11-04)
+### 11.0.4 (2026-11-04)
 
-### Custom operations
+#### Custom operations
 
-#### Type operations
+##### Type operations
 
 * Added the optional input parameter `period` to `RelatedPerson/$create-managed-related-person`, the period the created RelatedPerson is active for. `RelatedPerson.active` is now set at creation from the period: true when today lies within it, with an absent start or end leaving that side open. **Note for vendors:** a related person created with a `period` that has ended or not yet started is created inactive. See the [OperationDefinition](OperationDefinition-ehealth-relatedperson-create-managed.md) and the [operation example](POST_RelatedPerson_create-managed-related-person.md). 
 
-### Capability statements
+#### Capability statements
 
  
 * Added the `date` search parameter (searching `RelatedPerson.period`) and the `create-managed-related-person` operation to the RelatedPerson resource in the [Patient service CapabilityStatement](CapabilityStatement-patient.md).
 
-## 11.0.3 (2026-11-04)
+### 11.0.3 (2026-11-04)
 
-### Code systems
+#### Code systems
 
 * Added CodeSystem `http://ehealth.sundhed.dk/cs/mds-codes` regarding `International Parkinson and Movement Disorder Society (MDS)`.
 * Added `ZZ5048` (Hoehn og Yahr scale (HY)) to CodeSystem `urn-oid-1.2.208.176.2.4`. 
 
-### ValueSets
+#### ValueSets
 
  
 * Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/vs/observation-codes`. 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-missing-measurement`.
@@ -49,27 +55,27 @@ This is the log of changes made to the eHealth Implementation Guide.
 * Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum`.
 * Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type`.
 
-## 11.0.2 (2026-11-04)
+### 11.0.2 (2026-11-04)
 
-### Search parameters
+#### Search parameters
 
 * Added search parameter `relatedPersonCPRIdentifier` (CPR identifier) on RelatedPerson
 * Added search parameter `relatedPersonRelationshipParauth` (relationship code `PARAUTH`) on RelatedPerson
 * Added an uniqueness constraint `relatedPersonCPRIdentifierPatientParauthUnique`: a patient can have at most one RelatedPerson with a given CPR identifier and the relationship code `PARAUTH`. **Note for vendors:** creating a second such RelatedPerson is rejected with HTTP 409 (Conflict).
 
-## 11.0.1 (2026-11-04)
+### 11.0.1 (2026-11-04)
 
-### General changes
+#### General changes
 
 * Fixed drop down menus in page render
 
-## 11.0.0 (2026-11-04)
+### 11.0.0 (2026-11-04)
 
-### General changes
+#### General changes
 
 * Documented the new consent category `AFPA` (Access for Parent Authority) in the ehealth-consent introduction: a deny Consent (`provision.type = deny`, `provision.data.reference` = EpisodeOfCare) that blocks parental authority holders from accessing a specific EpisodeOfCare (CCR0329). 
 
-### Custom operations
+#### Custom operations
 
  
 * Added `$get-performer-activities` system operation on the CarePlan service, returning the overview of activities a related person (RelatedPerson) is expected to perform on behalf of a Patient, with resolved timeslots and counts of submitted, timely and invalidated measurement data. The operation is the counterpart of `$get-patient-procedures` for activities with a performer other than the Patient. It is available to user type `RELATED_PERSON` with `context.role` `related_person` or `power_of_attorney` holding the `CarePlan$get-performer-activities` privilege; the output Bundle contains the referenced ServiceRequest resources and Parameters rows but deliberately no CarePlan resource. See the [OperationDefinition](OperationDefinition--s-get-performer-activities.md) and the [operation example](POST_get-performer-activities.md).
@@ -78,16 +84,16 @@ This is the log of changes made to the eHealth Implementation Guide.
 * Widened `ehealth-on-behalf-of` to accept `Reference(ehealth-patient)` in addition to `ehealth-careteam`, to support parent authority holders sending messages on behalf of a child (CCR0329).
 * Widened `ehealth-message.sender` to accept `Reference(RelatedPerson)`, to support parent authority holders sending messages on behalf of a child (CCR0329).
 
-#### Type operations
+##### Type operations
 
 * Added `RelatedPerson/$create-managed-related-person`, which creates a managed RelatedPerson seeded from the national registry and marked with `data-governance|managed`. The relationship codes `POWATT` and `PARAUTH` are rejected.
 * ServiceRequest search, previously available to system users only, is now available to Practitioner, Patient and RelatedPerson users holding the `CarePlan.search` privilege (CCR0345). **Note for vendors:** a practitioner must search with `episodeOfCare.team` matching the CareTeam in the user context, and a patient or related person with `subject` matching the Patient in the user context; an EpisodeOfCare or Patient in the user context must likewise be matched by `episodeOfCare` or `subject`. Otherwise the search is rejected with HTTP 403.
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added `AFPA` (Access for Parent Authority / Adgang for forældremyndighedsindehavere) to `http://ehealth.sundhed.dk/cs/consent-category` used to block parental authority holders' access to a specific EpisodeOfCare (CCR0329).
 * Added `RPCTEOC` (RelatedPerson Contributes to EpisodeOfCare) and `PORPI` (Processing of RelatedPerson Information) to `http://ehealth.sundhed.dk/cs/consent-category`, for the Patient's consent to a related person contributing to the episode of care and the related person's consent to processing of their information respectively (CCR0317). Both codes are included in `http://ehealth.sundhed.dk/vs/consent-category`.
@@ -97,7 +103,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 * Added code `xd` to `http://ehealth.sundhed.dk/cs/ehealth-system`.
 * Added code `telesaar` to `http://ehealth.sundhed.dk/cs/ehealth-program` for Telesår.
 
-### ValueSets
+#### ValueSets
 
 * Added `PARAUTH` (parental authority, `http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes`) to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype` (CCR0329).
 * Updated `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-collection-xa` to include all conditions by including `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-all-conditions`
@@ -105,9 +111,9 @@ This is the log of changes made to the eHealth Implementation Guide.
 * Removed ValueSets: `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-xb-1` (Mental disorders and mental health problems), `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-xb-2` (Neurological diseases), `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-xb-3` (Cardiovascular diseases), `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-xb-4` (Pulmonary diseases), `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-xb-5` (Somatic / metabolic diseases) and `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-xb-6` (Functional ability & social circumstances), superseded by `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-xb-7`.
 * Added `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-collection-xd` which includes all conditions by including `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-all-conditions`
 
-### ConceptMaps
+#### ConceptMaps
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * Added validation of `ServiceRequest.performer` when it references a `RelatedPerson`: on create and update the RelatedPerson must be managed (`meta.security` carries `http://ehealth.sundhed.dk/cs/data-governance#managed`), its `period` must include the current date, and its `patient` must equal `ServiceRequest.subject`; otherwise the request is rejected with HTTP 422. A performer that cannot be resolved is rejected likewise. See the [ehealth-servicerequest](StructureDefinition-ehealth-servicerequest.md) introduction.
 * Documented the two consents for related persons performing activities in the [ehealth-consent](StructureDefinition-ehealth-consent.md) introduction, with examples [Consent/24](Consent-24.md) (category `PORPI`) and [Consent/25](Consent-25.md) (category `RPCTEOC`). The infrastructure stores but does not enforce these consents.
@@ -115,7 +121,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 * Added new `ehealth-questionnairelinkage` profile (FHIR Basic based, like `ehealth-view` and `ehealth-actionguidance`) for linking questions across questionnaires or questionnaire versions (CCR0317). The profile carries the extensions `ehealth-questionnairelinkage-for` (the questionnaires participating in the linkage, as normal references – each questionnaire business version is a separate Questionnaire resource) and `ehealth-questionnairelinkage-item` (groups of linked questions, each question given as a questionnaire reference and a linkId).
 * Added extension `ehealth-intendedQuestionnaireLinkage` to `ehealth-plandefinition` (on `action`, at any nesting level) and to `ehealth-servicerequest`, holding the QuestionnaireLinkage references intended for presenting the questionnaire responses of the action/service request (CCR0317). `PlanDefinition/$apply` copies the references from the action to the created ServiceRequest.
 
-### Search parameters
+#### Search parameters
 
 * Corrected the `Communication` (`ehealth-material-communication`) entry in the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.md): no `_include` or `_revinclude` is supported. `Communication:subject`, `Communication:recipient`, `Communication:payload`, `Communication:participant-actor` and `Communication:episodeOfCare` were previously listed as supported includes but could never be included, as the referenced resources are persisted in other services. **Note for vendors:** a search with an `_include` or `_revinclude` parameter is now rejected with HTTP 400 instead of the parameter being silently ignored.
 * Added search parameter `questionnaireLinkageFor` on `ehealth-questionnairelinkage` to query linkages by a participating questionnaire (reference).
@@ -123,74 +129,74 @@ This is the log of changes made to the eHealth Implementation Guide.
 * Added search parameters `occurrenceDateTime` (`occurrenceDateTime`), `occurrencePeriod` (`occurrencePeriod`) and `occurrencePeriodEnd` (`occurrencePeriod.end`) on `ehealth-servicerequest`, and support for the standard search parameters `instantiates-canonical` and `_tag` and the chained search `episodeOfCare.team` on ServiceRequest (CCR0345). ServiceRequest search now also supports `_count` to limit the number of ServiceRequests per page; the remaining ServiceRequests are retrieved by following the Bundle's `next` link. `_summary=count` returns only the total number of matching ServiceRequests. See the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.md) and the [ehealth-servicerequest](StructureDefinition-ehealth-servicerequest.md) introduction.
 * Added a `date` search parameter on RelatedPerson that searches `RelatedPerson.period`.
 
-### Profiles
+#### Profiles
 
 * Documented the update rules for ehealth-relatedperson, covering the managed variant and its locked master-data fields.
 
-### Event messages
+#### Event messages
 
-## 10.0.2 (2026-09-09)
+### 10.0.2 (2026-09-09)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
-### ValueSets
+#### ValueSets
 
-### ConceptMaps
+#### ConceptMaps
 
-### Resource/profile changes
+#### Resource/profile changes
 
 Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardinality 1..*).
 
-### Search parameters
+#### Search parameters
 
-### Event messages
+#### Event messages
 
-## 10.0.1 (2026-08-26)
+### 10.0.1 (2026-08-26)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Changed danish designation text to `Fastende blodsukker` for `NPU02193` in code system `urn:oid:1.2.208.176.2.1`. 
 
-### ValueSets
+#### ValueSets
 
  
 * Updated `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-collection-xb` and `http://ehealth.sundhed.dk/vs/ehealth-treatment-area-collection-xc` ValueSets to specify includes as union rather than intersection, as specified by the fhir spec. 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 
-### Search parameters
+#### Search parameters
 
  
 
-### Event messages
+#### Event messages
 
  
 
-## 10.0.0 (2026-08-26)
+### 10.0.0 (2026-08-26)
 
-### General changes
+#### General changes
 
 * Updated ehealth-media to allow patient and relatedPerson references in it's operator field.
 * Updated description of UseContext sections for ehealth-actionguidance, ehealth-activitydefinition, ehealth-plandefinition, ehealth-questionnaire and ehealth-view.
@@ -199,21 +205,21 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated intro notes for ehealth-organization to clarify usage of contained endpoint resources for GLN/EAN identifiers.
 * Updated intro notes for ehealth-practitioner to clarify usage of the `qualification` element for decentralized competences (CCR0298). 
 
-### Custom operations
+#### Custom operations
 
  
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 * Added definition and example for the `-s-assigned-material-count` operation.
 * Added `Appointment/$send-message` instance operation for sending an SMS reminder to a RelatedPerson participant of a video appointment (CCR0316). The recipient must be a RelatedPerson participant on the target Appointment; only the `sms` channel is currently supported. The operation returns the created [ehealth-message](StructureDefinition-ehealth-message.md) Communication, with `status` `completed` on success or `stopped` when the downstream gateway rejected the send. Validation preconditions (appointment profile/status, participant status, RelatedPerson active/period/telecom-purpose) are documented on the [OperationDefinition](OperationDefinition-Appointment-send-message.md). 
 
-### Code systems
+#### Code systems
 
  
 * Re-added `http://ehealth.sundhed.dk/cs/poa-privilege` (Power of Attorney Privilege) CodeSystem. Content is `not-present` — codes are vendor-specific and externally governed.
@@ -233,7 +239,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added `http://ehealth.sundhed.dk/cs/oio-bpp-competences` (OIO-BPP Competences) with the wound telecourse/diploma competence codes, in both `urn:dk:sundhed:ehealth:competence:...` and `http://ehealth.seb.dk/roles/usersystemrole/competence_...` variants (CCR0298).
 * Updated `http://ehealth.sundhed.dk/cs/ehealth-program` with 4 new `telma-konfiguration-x` codes. 
 
-### ValueSets
+#### ValueSets
 
  
 * Re-added `http://ehealth.sundhed.dk/cs/poa-privilege` as an include in `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`.
@@ -253,7 +259,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added `http://ehealth.sundhed.dk/vs/oio-bpp-competences` (includes the `oio-bpp-competences` CodeSystem).
 * Added `DNK05463`, `DNK05465`, `DNK05467`, `DNK05469` and `NPU02193` to `http://ehealth.sundhed.dk/vs/observation-codes` 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Updated `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-missing-measurement` to include mapping for `MCS88214`, `DNK05463`, `DNK05465`, `DNK05467`, `DNK05469` and `NPU02193`.
@@ -265,7 +271,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated `http://ehealth.sundhed.dk/ConceptMap/conceptmap-ucum-to-printsymbol` to include mapping for `MCS88214` and `mmol/L`.
 * Added `http://ehealth.sundhed.dk/ConceptMap/oio-bpp-competences-to-practitioner-competences` mapping OIO BPP competence codes to eHealth practitioner competence codes (`woundTeleCourse`, `woundDiploma`). 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Fixed the `identifier.system` pattern on the `YderNummer` slice of `ehealth-patient.generalPractitioner` from `urn:oid.1.2.208.176.1.4` to `urn:oid:1.2.208.176.1.4`, so Ydernummer references are correctly matched to the slice.
@@ -281,7 +287,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated ehealth-deviceusestatement to relaxed the Context extension cardinality from 1..1 to 0..1. The conditional rule (context is required unless the referenced Device is a push-notification device) is enforced in the Device service Java code.
 * Added a `decentralizedCompetence` slice on `ehealth-practitioner` `qualification` (0..*), fixing `qualification.identifier.system` to `http://ehealth.sundhed.dk/fhir/system/decentralized-competence` and adding a `required` binding on `qualification.code` to `http://ehealth.sundhed.dk/vs/practitioner-competences` (CCR0298). 
 
-### Search parameters
+#### Search parameters
 
  
 * Added search parameter "aggregate-input" for Provenance resource, to be able to query for Provenance resources intended for Aggregated Triage.
@@ -293,19 +299,19 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added search parameter `careCommunicationSenderPractitioner` on `ehealth-communication` to query CareCommunication by the sending Practitioner (the `practitioner` sub-extension of the `ehealth-carecommunication-sender` extension).
 * Added search parameter `careCommunicationSenderCareTeam` on `ehealth-communication` to query CareCommunication by the sending CareTeam (the `careTeam` sub-extension of the `ehealth-carecommunication-sender` extension).
 
-### Event messages
+#### Event messages
 
 * Tightened the `EHealthApplicationEvent` JSON schema (CCR0303 AC-7): the schema is now declared as JSON Schema draft-07; all message fields (`messageType`, `messageVersion`, `ehealth.system`, `eventType`, `payload`, `userReference`, `resourceReference`) are top-level required; `resourceReference` requires `minItems: 1` with each entry requiring both `label` and `reference`; and per-`eventType` `if`/`then`/`contains` rules assert the obligatory `resourceReference.label`. **Note for vendors:** producers must now emit both `label` and `reference` on every `resourceReference` entry and include the `eventType`-specific obligatory label.
 
-## 9.0.2-SNAPSHOT (2026-05-04)
+### 9.0.2-SNAPSHOT (2026-05-04)
 
-### Code systems
+#### Code systems
 
 * Added http://ehealth.sundhed.dk/cs/ehealth-carecommunication-category for CareCommunication category codes.
 * Added http://ehealth.sundhed.dk/cs/ehealth-carecommunication-priority for CareCommunication priority codes.
 * Added http://ehealth.sundhed.dk/cs/message-type for CareCommunication message types (new-message, reply-message, forward-message). 
 
-### ValueSets
+#### ValueSets
 
  
 * Added http://ehealth.sundhed.dk/vs/ehealth-carecommunication-category.
@@ -313,26 +319,26 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added http://ehealth.sundhed.dk/vs/ehealth-carecommunication-mimetypes for allowed CareCommunication attachment MIME types.
 * Added MessageType ValueSet for CareCommunication message types. 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added ConceptMap CareCommunication-Priority mapping CareCommunication priorities to MedCom equivalents.
 * Added ConceptMap CareCommunucation-Category mapping CareCommunication categories to MedCom equivalents. 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added new `ehealth-carecommunication` Communication profile with extensions for sender (PractitionerRole, Practitioner, optional CareTeam and ContactPoint), destination Organization, origin Organization, payload datetime, payload identifier, and message type.
 
-## 9.0.1 (2026-05-05)
+### 9.0.1 (2026-05-05)
 
-### ValueSets
+#### ValueSets
 
 * Removed http://ehealth.sundhed.dk/cs/poa-privilege CodeSystem and http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype ValueSet include of the CodeSystem, since they were causing some issues during release, and are not strictly needed until 2026.3.
 
-## 9.0.0 (2026-05-05)
+### 9.0.0 (2026-05-05)
 
-### General changes
+#### General changes
 
 * dk.core updated from 1.1.0 to 3.5.0 
 * The only forced change to our implementation as a consequence of this, is that the generalPractitioner element must now contain a reference to an Organization, Practitioner or PractitionerRole. Instead of only being able to reference an Organization.
@@ -340,23 +346,23 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * dk.core updated from 3.5.0 to 3.6.0 
 * BREAKING: The system for the extension dk-core-RegionalSubDivisionCodes has changed from "http://hl7.dk/fhir/core/CodeSystem/dk-core-regional-subdivision-codes" to "urn:iso:std:iso:3166:-2" 
 
-### Custom operations
+#### Custom operations
 
  
 
-#### System operations
+##### System operations
 
  
  
 * Bulk export ($export) new parameters _until and _includeHistory
 * Reindex operation ($reindex) supports async protocol with polling status using $hapi.fhir.reindex-status 
 
-#### Instance operations
+##### Instance operations
 
  
 * Binary expunge ($expunge) operation to support bulk export operations 
 
-### Code systems
+#### Code systems
 
  
 * Added `fob` (Fællesoffentlig Behandlingsplatform) to http://ehealth.sundhed.dk/cs/ehealth-program
@@ -373,7 +379,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added new careteam participant role `clinicalPlanAdministrator` to http://ehealth.sundhed.dk/cs/careteam-participant-role
 * Added new oio bpp role `clinical_plan_administrator` to http://ehealth.sundhed.dk/cs/oio-bpp-roles (both `urn` version and `ehealth.seb.dk` version) 
 
-### ValueSets
+#### ValueSets
 
  
 * Added `fob` (Fællesoffentlig Behandlingsplatform) to http://ehealth.sundhed.dk/vs/ehealth-program
@@ -396,13 +402,13 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added http://ehealth.sundhed.dk/vs/condition-qualification-tele-wound ValueSet for specific Tele-Wound condition qualification.
 * Added http://ehealth.sundhed.dk/vs/condition-qualification ValueSet. 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Updated ConceptMap http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-measurement-resource-type to target http://hl7.org/fhir/ValueSet/resource-types instead of http://hl7.org/fhir/resource-types
 * Added mapping between new `clinical_plan_administrator` roles in http://ehealth.sundhed.dk/ConceptMap/oio-bpp-roles-to-careteam-participant-roles 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added extension ehealth-provider-affiliation to practitioner.
@@ -410,22 +416,22 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated EhealthOrganization to be based on DKCore Organization.
 * Added `ehealth-message-author` extension to `ehealth-message` (`Communication`). When an attorney (`RELATED_PERSON`) sends a message on behalf of a patient, `Communication.sender` must reference the grantor patient. The vendor application must populate the `ehealth-message-author` extension with a reference to the acting `RelatedPerson`. Patient Service validates this on every write by a `RELATED_PERSON` user. 
 
-### Search parameters
+#### Search parameters
 
  
 * Added search parameter `topic` on `ehealth-communication` to be able to query by topic
 
-## 8.0.1 (2026-03-02)
+### 8.0.1 (2026-03-02)
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
 * Added operations for bulk export - $export, $poll and retrieving exported files ($binary/Binary) - on patient service.
 
-## 8.0.0 (2026-02-04)
+### 8.0.0 (2026-02-04)
 
-### General changes (Documentation)
+#### General changes (Documentation)
 
 * Updated ehealth-consent introduction to clarify usage of affiliation extension and search parameters.
 * Updated ehealth-communication introduction. The intro described that Communication.topic is the reference to the measurement. This was true in FHIR STU3, but in FHIR R4, the proper element is Communication.about.
@@ -433,22 +439,22 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Align naming of general material (previously references as "generic material").
 * Added ehealth-endpoint profile, to contain EAN identifiers for Organizations. 
 
-### Custom operations
+#### Custom operations
 
  
 * BREAKING: Added validation of Condition.code against treatment area for $create-episode-of-care 
 
-#### System operations
+##### System operations
 
  
 * Added operations for bulk export - $export, $export-poll-status and retrieving exported files (Binary) - on services careplan, device, document-transformation, library, measurement, organization, plan, questionnaire, task, and terminology.
 * Updated EpisodeOfCare search operation to support searching across multiple CareTeams by excluding `team` search parameter. Requires chained search parameter on `condition.code`. 
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added http://ehealth.sundhed.dk/cs/ehealth-consent-policy
@@ -462,7 +468,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added new oio bpp role `data_scientist` to http://ehealth.sundhed.dk/cs/oio-bpp-roles (both `urn` version and `ehealth.seb.dk` version)
 * Added new oio bpp role `login_assistor` to http://ehealth.sundhed.dk/cs/oio-bpp-roles (both `urn` version and `ehealth.seb.dk` version)
 
-### ValueSets
+#### ValueSets
 
 * Added http://ehealth.sundhed.dk/vs/ehealth-consent-policy
 * Added http://ehealth.sundhed.dk/vs/ehealth-consent-scope
@@ -473,13 +479,13 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added http://ehealth.sundhed.dk/vs/endpoint-connection-type-code
 * Added http://ehealth.sundhed.dk/vs/endpoint-payload-type-code 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added mapping between new `data_scientist` roles in http://ehealth.sundhed.dk/ConceptMap/oio-bpp-roles-to-careteam-participant-roles
 * Added mapping between new `login_assistor` roles in http://ehealth.sundhed.dk/ConceptMap/oio-bpp-roles-to-careteam-participant-roles
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * Added extension ehealth-reference-careplan to Task
 * BREAKING: Limited MaterialCommunication.payload cardinality to 1..1
@@ -503,50 +509,50 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added new ehealth-endpoint profile, based on FHIR R4 Endpoint resource.
 * Added reference of ehealth-endpoint to ehealth-organization profile.
 
-### Search parameters
+#### Search parameters
 
 * Added search parameter `carePlan` on `ehealth-task` to be able to query by CarePlan
 
-## 7.0.0
+### 7.0.0
 
-### CodeSystems
+#### CodeSystems
 
 * Added 'http://ehealth.sundhed.dk/policy/dk/aeldreloven' to http://ehealth.sundhed.dk/cs/ehealth-provenance-policies
 * Added 'elderly-act' to http://ehealth.sundhed.dk/cs/jurisdiction
 
-### ValueSets
+#### ValueSets
 
 * Added new ValueSet http://ehealth.sundhed.dk/vs/ehealth-required-provenance-policies used for validation when creating ehealth-episiode-of-care resources
 * BREAKING: Removed codes 'I3.4', 'I6.4', 'I7.2' and 'I9.3' from http://ehealth.sundhed.dk/vs/conditions (was included in 6.0.2 but has later been retracted, will continue in DEVENVCGI, EXTTEST environments)
 
-## 6.0.2
+### 6.0.2
 
-### General changes
+#### General changes
 
 * Added description of transaction in list of supported operations 
 
-### ValueSets
+#### ValueSets
 
  
 * Added codes 'I3.4', 'I6.4', 'I7.2' and 'I9.3' to http://ehealth.sundhed.dk/vs/conditions
 
-## 6.0.1
+### 6.0.1
 
-### General changes
+#### General changes
 
 * Added operation examples for CCR0237 concerning transient apply and FHIR transaction
 
-## 6.0.0
+### 6.0.0
 
-### General changes
+#### General changes
 
 * BREAKING: document-query and document-transformation service now requires and responds with document-reference resources with profile ehealth-transformation-documentreference 
 
-### Custom operations
+#### Custom operations
 
  
 
-#### System operations
+##### System operations
 
  
 * Updated $search-measurements-bundle-limit to use effective start/end date as search parameters for measurements instead of submitted date
@@ -562,11 +568,11 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * EpisodeOfCare: Patch, Read, Search.
  
 
-#### Instance operations
+##### Instance operations
 
 * The $apply operation on PlanDefinition now supports both a persisting mode and a transient mode. The persisting mode is executed with a POST request, and the transient mode is executed with a GET request. The parameter was previously of type Reference but should now be of type StringType. To avoid breaking changes, the use of Reference parameter is automatically converted to StringType. The transient mode returns a transaction bundle with CarePlan and ServiceRequest resources. 
 
-### Code systems
+#### Code systems
 
  
 * Added new CodeSystem http://ehealth.sundhed.dk/cs/clinicalimpression-decision-support-codes
@@ -577,7 +583,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added new CodeSystem http://ehealth.sundhed.dk/cs/material-communication-category
 * Added in-memory HL7 CodeSystem http://hl7.org/fhir/StructureDefinition/shareablecodesystem 
 
-### ValueSets
+#### ValueSets
 
  
 * Added codes from http://ehealth.sundhed.dk/cs/clinicalimpression-decision-support-codes to ValueSet http://ehealth.sundhed.dk/vs/clinicalimpression-finding-codes
@@ -588,11 +594,11 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added ValueSet http://ehealth.sundhed.dk/vs/material-assignment-participant-function
 * Added ValueSet http://ehealth.sundhed.dk/vs/material-registration-participant-function 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Requires ehealth-careplan CarePlan.instantiatesCanonical 1..1 only Canonical(ehealth-plandefinition)
@@ -607,44 +613,44 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
  
 * Created new profile ehealth-material-communication used for assignment of materials to patients 
 
-### Search parameters
+#### Search parameters
 
  
 
-## 5.0.1
+### 5.0.1
 
-### General changes
+#### General changes
 
 * Resources have been updated to have a proper narrative generated by IG publisher
 
-## 5.0.0
+### 5.0.0
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * BREAKING: ehealth-patient patient.generalPractitioner now must contain an YderNummer
 
-## 4.0.1
+### 4.0.1
 
-### General changes
+#### General changes
 
 * CapabilityStatements have been updated to have a proper narrative generated by IG publisher 
 
-### Code systems
+#### Code systems
 
  
 * In CodeSystem urn:oid:1.2.208.184.100.8 escape character in concept definitions to avoid the narrative generator adding offending html element attribute
 
-## 4.0.0
+### 4.0.0
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added new participant function to http://ehealth.sundhed.dk/cs/participant-function
 * CodeSystems using property deprecated, is updated with definition of the property
@@ -653,7 +659,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated CodeSystem urn:oid:1.2.208.148.100.8 to represent MedCom Measurement CodeSystem
 * Updated phmr-unit property for NPU21692 to be valid against KIH 
 
-### ValueSets
+#### ValueSets
 
  
 * ValueSets must use display values from CodeSystem
@@ -661,7 +667,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added Audit Restriction Levels Value Set http://ehealth.sundhed.dk/vs/audit-restriction-levels
 * Added ValueSet http://medcom.dk/terminologi/phmr-observation-vs to use for validation/transformation of Observation to PHMR 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * ConceptMaps using Y/N indicators is changed to use ValueSet/v2-0136 and CodeSystem/v2-0136 instead of v2-0532
@@ -676,74 +682,74 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum
 * http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
  
 * Changed Questionnaire.item constraints to ensure logical consistency between Questionnaire.repeats, Questionnaire.required and questionnaire-minOccurs/questionnaire-maxOccurs extensions of Questionnaire.item.
 * Updated binding for AuditEvent.entity.securityLabel to http://ehealth.sundhed.dk/vs/audit-restriction-levels
 
-### Search parameters
+#### Search parameters
 
-## 3.5.1
+### 3.5.1
 
-### General changes (Documentation)
+#### General changes (Documentation)
 
 * Updated operation examples.
 * Updated list of error messages.
 * Updated CapabilityStatements. 
 
-### Custom operations
+#### Custom operations
 
  
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 
-### ValueSets
+#### ValueSets
 
  
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 
-### Search parameters
+#### Search parameters
 
  
 
-## 3.5.0
+### 3.5.0
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
 * Added new custom operation $get-general-practitioner-info on Organization service. Custom operation is used to get organization information for a healthcare provider with provider number. 
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 * Updated $match for patient
 * Updated $create-patient for historical CPRs 
 
-### Code systems
+#### Code systems
 
  
 * Added new participant function to http://ehealth.sundhed.dk/cs/participant-function
@@ -757,7 +763,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added code `urn:ad:dk:medcom:phmr-v2.1:full` to CodeSystem urn:oid:1.2.208.184.100.10
 * Removed CodeSystems: http://ehealth.sundhed.dk/cs/medcom-device-types and urn:oid:1.2.208.184.100.3 (MedCom Instrument Codes) - (Previously used for transforming to/from old PHMR versions) 
 
-### ValueSets
+#### ValueSets
 
  
 * Added new ValueSet http://ehealth.sundhed.dk/vs/ehealth-designation-use
@@ -767,7 +773,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Removed ValueSets: http://ehealth.sundhed.dk/vs/medcom-device-type and http://ehealth.sundhed.dk/vs/medcom-instrument-code-device-type (Previously used for transforming to/from old PHMR versions)
 * Added codes `DNK05472` and `DNK05473` from CodeSystem urn:oid:1.2.208.176.2.1 to ValueSet http://ehealth.sundhed.dk/vs/observation-codes 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Removed ConceptMap http://ehealth.sundhed.dk/ConceptMap/conceptmap-device-type-to-medcom-device-type (Previously used for transforming to/from old PHMR versions)
@@ -779,7 +785,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum
 * http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
  
@@ -789,72 +795,72 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * ehealth-patient NemSMS' cardinality is now 0..1 (from 0..*)
 * ehealth-patient eBoks cardinality is now 0..1 (from 0..*) 
 
-### Search parameters
+#### Search parameters
 
  
 
-## 3.4.1 (2025-03-12)
+### 3.4.1 (2025-03-12)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
 * Updated $set-measurement-validity - add validation for ClinicalImpression.code = MeasurementValidityUpdate 
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added supplement CodeSystem http://ehealth.sundhed.dk/hl7.org/fhir/action-selection-behavior-supplement
 * Changed display name from K-PRO to Kommunal PRO for http://ehealth.sundhed.dk/cs/ehealth-program
 * Added code MeasurementValidityUpdate to http://ehealth.sundhed.dk/cs/clinicalimpression-codes 
 
-### ValueSets
+#### ValueSets
 
  
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 
-#### ServiceRequest (ehealth-servicerequest)
+##### ServiceRequest (ehealth-servicerequest)
 
  
 
-### Search parameters
+#### Search parameters
 
  
 
-## 3.4.0 (2025-02-19)
+### 3.4.0 (2025-02-19)
 
-### General changes
+#### General changes
 
 * Updated documentation for Media resource concerning wound assessment and measurements.
 * Updated documentation for Observation resource concerning wound assessment and measurements. 
 
-### Custom operations
+#### Custom operations
 
  
 * Updated $get-patient-procedures to return information regarding invalidated measurements.
 * Updated $submit-measurement to include validation of measurement status when submitting measurements. Allowed status are `completed` for Media/QuestionnaireResponse and `final` for Observation.
 * Added new custom operation $set-measurement-validity on Task service. Custom operation is used to invalidate measurement and retract measurement invalidation. 
 
-#### System operations
+##### System operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added CodeSystem http://ehealth.sundhed.dk/cs/document-sharing-state
@@ -869,7 +875,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added code item-modified to http://ehealth.sundhed.dk/cs/clinicalimpression-investigation-item-codes
 * Added http://ehealth.sundhed.dk/cs/ehealth-program 
 
-### ValueSets
+#### ValueSets
 
  
 * Added ValueSet http://ehealth.sundhed.dk/vs/document-sharing-state
@@ -891,14 +897,14 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Changed description for http://ehealth.sundhed.dk/vs/ehealth-usage-context-type
 * Added codes NPU08676, MCS88192, MCS88193, MCS88194 to http://ehealth.sundhed.dk/vs/observation-codes 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added mapping for codes 72287-6, 39126-8, 39125-0, 39127-6, 89260-4, 94083-3, ZZ7011, 446080005 in: http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-missing-measurement, http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-reminder, http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-perform-sharing
 * Added mapping for codes 72287-6, 39126-8, 39125-0, 39127-6, 89260-4, 94083-3 in: http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-measurement-resource-type,http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum, http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type
 * Added mapping for codes cm, cm2, cm3 in : http://ehealth.sundhed.dk/ConceptMap/conceptmap-ucum-to-printsymbol
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * Changed validations for occurrence[x] in the ServiceRequest introduction.
 * Added extensions ehealth-media-thumbnail, ehealth-media-usage-mode, ehealth-media-related-to, ehealth-media-series-id to Media
@@ -925,56 +931,56 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added Governance principles section to ehealth-actionguidance and ehealth-view.
 * Changed Governance principles section to ehealth-plandefinition.
 
-#### ServiceRequest (ehealth-servicerequest)
+##### ServiceRequest (ehealth-servicerequest)
 
 * Changed cardinality of performer to 0..*
 * Added ehealth-careteam as possible performer 
 
-### Search parameters
+#### Search parameters
 
  
 * Added search parameters `relatedTo`, `series` and `usageMode` on `ehealth-media` (`Media`).
 
-## 3.3.0 (2024-11-07)
+### 3.3.0 (2024-11-07)
 
-### General changes
+#### General changes
 
 * Added new Extension ehealth-participant, and made it searchable with composite search parameter
 * Composite search parameters does not work with Reference, so we had to make a workaround where we use a string (actorref) instead of a reference.
 * Included a reference to validations for occurrence[x] in the ServiceRequest introduction.
 * Added description on ehealth-task intro page regarding handover of resources between CareTeams 
 
-### Custom operations
+#### Custom operations
 
  
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added http://ehealth.sundhed.dk/cs/participant-function
 * Added http://ehealth.sundhed.dk/cs/task-handover-roles
 * Added `HandoverNegotiation` code to http://ehealth.sundhed.dk/cs/task-category 
 
-### ValueSets
+#### ValueSets
 
  
 * Added http://ehealth.sundhed.dk/vs/participant-function
 * Added `HandoverNegotiation` code to http://ehealth.sundhed.dk/vs/task-category
 * Added `702916001`, `284546000`, `272511002`, `557891000005101` and `557901000005102` codes to http://ehealth.sundhed.dk/vs/facility-type-codes 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added new generic extension ehealth-participant to be used on all resources where a participant is involved
@@ -983,20 +989,20 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added extension ehealth-questionnaire-item-is-copyright to Questionnaire.item
 * Added invariant to Questionnaire item that only allows isCopyright to be true for type 'group' or 'display' 
 
-### Search parameters
+#### Search parameters
 
  
 * Added search parameter `function` to `participant` (`CarePlan.participant`, `EpisodeOfCare.participant`). Can be used to search for CarePlans or EpisodesOfCare based on the function of the participant.
 * Added search parameter `actor` to `participant` (`CarePlan.participant`, `EpisodeOfCare.participant`). Can be used to search for CarePlans or EpisodesOfCare based on the actor reference of the participant.
 * Added search parameter `actorref` to `participant` (`CarePlan.participant`, `EpisodeOfCare.participant`). Can be used as composite searchParameter in combination with `function` to search for CarePlans or EpisodesOfCare based on the actor reference of the participant with a given function.
 
-## 3.2.0 (2024-08-22)
+### 3.2.0 (2024-08-22)
 
-### General changes
+#### General changes
 
 * Search functionality has been updated to use Bing search instead of Google search. 
 
-### Custom operations
+#### Custom operations
 
  
 * Updated $get-patient-procedures behavior on input specifying the optional 'extra' parameter. When 'extra' is true, the operation returns a row for extra activities as determined by ServiceRequest.includeAsExtra.
@@ -1004,15 +1010,15 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added custom operation "search-measurements-bundle-limit" on Measurement service
 * Improved the export and import plan definition operations on Plan service 
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added missing NPU codes to urn:oid:1.2.208.176.2.1 used in concept maps
@@ -1022,7 +1028,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added missing measurement types (MCS88192, MCS88193, MCS88194) to urn:oid:1.2.208.184.100.8
 * Added two new codes to UCUM printSymbol supplement (/d and /wk) 
 
-### ValueSets
+#### ValueSets
 
  
 * Updated `http://ehealth.sundhed.dk/vs/sor-organization-specialty` with 8 new codes for the `http://snomed.info/sct` concept (658171000005102, 658161000005107, 658151000005105, 658191000005101, 658201000005103, 658141000005108, 658181000005104, 2903041000005106).
@@ -1030,7 +1036,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated ValueSet-sundhedsdatastyrelsen-dk-ihe-classcode-vs with 8 new specialty codes (658171000005102, 658161000005107, 658151000005105, 658191000005101, 658201000005103, 658141000005108, 658181000005104, 2903041000005106)
 * Updated ehealth-sor-organization-type ValueSet with 3 new Snomed concepts (702916001, 284546000, 272511002)
 
-### ConceptMaps
+#### ConceptMaps
 
 * Removed mapping for non-existing code 445988008 in http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-perform-sharing
 * Added mapping for MCS88192, MCS88193, MCS88194 codes in ConceptMap: Activitydefinition-code to do missing measurement, Activitydefinition-code to do reminder and Activitydefinition-code-to-perform-sharing
@@ -1039,50 +1045,50 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added mapping for MCS88192, MCS88193, MCS88194 codes in ConceptMap: Observation code to UCUM mapping (Experimental)
 * Added mapping for /d and /wk codes in ConceptMap: UCUM code to PrintSymbol mapping (Experimental) 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Expanded the `ehealth-organization-specialty` extension with `primaryIndicator` boolean to allow indication of whether a specialty is the primary for an organization.
 * Added extension ehealth-include-as-extra to ServiceRequest
 * Added extension ehealth-include-as-extra to PlanDefinition.action 
 
-### Search parameters
+#### Search parameters
 
  
 * Added search parameter `communicationRelatesTo` on `ehealth-message` (`Communication`). This search parameter can be used to search for Communications based on either participant or episodeOfCare.
 
-## 3.1.0 (2024-05-14)
+### 3.1.0 (2024-05-14)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
 * Added custom operation "retrieve-and-transform-QRD" on DocumentQuery service
 * Added custom operation "retrieve-and-transform-APD" on DocumentQuery service
 * Added custom operation "retrieve-and-transform-PHMR" on DocumentQuery service
 * Operation "retrieve-document" on DocumentQuery service has been extended with parameters `consentOverride` and `reason` to be able to specify if the operation should override the lack of consent from a patient to view their medical documents, and to indicate the reason for the override.
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
-### ValueSets
+#### ValueSets
 
-### ConceptMaps
+#### ConceptMaps
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * DkCorePractitioner set as parent for the ehealth-practitioner profile
 
-### Search parameters
+#### Search parameters
 
 * Added search parameters `consentOverride` and `reason` on `ehealth-documentreference` (`DocumentReference`) search operation in DocumentQuery service, to be able to specify if the search should override the lack of consent from a patient to view their medical documents, and to indicate the reason for the override.
 
-## 3.0.0 (2024-01-08)
+### 3.0.0 (2024-01-08)
 
-### General changes
+#### General changes
 
 *  
 
@@ -1092,7 +1098,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 
  
 
-### Custom operations
+#### Custom operations
 
 * Added custom operation "deprecate-document" on DocumentTransformation service
 * Added custom operation "upload-QFDD" on DocumentTransformation service
@@ -1100,15 +1106,15 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated description of "import" operation on PlanDefinition service
 * Updated description of "export" operation on PlanDefinition service 
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added http://ehealth.sundhed.dk/cs/measurement-sharing-approval-policies
@@ -1121,7 +1127,7 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added http://ehealth.sundhed.dk/cs/clinicalimpression-investigation-item-codes
 * Updated http://ehealth.sundhed.dk/cs/ehealth-usage-context-type with questionnaire-related code 
 
-### ValueSets
+#### ValueSets
 
  
 * Added http://ehealth.sundhed.dk/vs/measurement-sharing-approval-policies
@@ -1135,12 +1141,12 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added http://ehealth.sundhed.dk/vs/ehealth-questionnaire-elements
 * Removed 412776001 and 412777005 SNOMED CT codes from http://ehealth.sundhed.dk/vs/careplan-category due to codes being removed from SNOMED CT 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-perform-sharing The map controls whether the sharingApprovalPolicy-field should be set on the given resource. 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added extension ehealth-ext-sharingApprovalPolicy to ActivityDefinition and ServiceRequest
@@ -1151,18 +1157,18 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Updated binding for ClinicalImpression.investigation.code to http://ehealth.sundhed.dk/vs/clinicalimpression-investigation-item-codes (example)
 * added a boolean flag extension to ehealth-document-reference detailing if the document has been manually deprecated. 
 
-### Search parameters
+#### Search parameters
 
  
 * Added search parameter `communicationParticipant` on `ehealth-message` (`Communication`) to be able to query either by CareTeam or Patient/Practitioner
 
-## 2.10.0 (2023-11-09)
+### 2.10.0 (2023-11-09)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
 * Added description of `-s-execute-careplan-and-episode-of-care-stats` operation
 * Added description of `-s-execute-careplan-customization-stats` operation
@@ -1184,131 +1190,131 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added description of `-s-schedule-patient-usage-stats` operation
 * Added description of `-s-schedule-questionnaireresponses` operation#### Instance operations 
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 
-### ValueSets
+#### ValueSets
 
  
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added ehealth-questionnaire-helpText to Questionnaire.QuestionnaireItem
 * Added ehealth-enableBehavior-conditionId to EnableBehaviour in Questionnaire.QuestionnaireItem 
 
-#### CarePlan (ehealth-careplan)
+##### CarePlan (ehealth-careplan)
 
  
 * Added search parameter 'condition'
 * Added search parameter 'instantiates-canonical'
 
-## 2.9.0 (2023-08-29)
+### 2.9.0 (2023-08-29)
 
-### General changes
+#### General changes
 
 * Added missing documentation for group appointment/video appointment events
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
 * Added enforcement on Task (ehealth-task). Requires Task.for to contain Patient reference if Task.episodeOfCare is populated. 
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 
-### ValueSets
+#### ValueSets
 
  
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-reminder`: The map controls whether an activity shall be able to result in the production of reminders.
 * Added `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-measurement-resource-type`: The map controls what measurement-resource-type is relevant as submission for a given activity.
 
-### Resource/profile changes
+#### Resource/profile changes
 
-## 2.8.0 (2023-06-01)
+### 2.8.0 (2023-06-01)
 
-### General changes
+#### General changes
 
 * Added mention of dataAbsentReason to intro for Observation.
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added "MeasurementForAssessmentAbsentValue" to http://ehealth.sundhed.dk/cs/task-category
 * Added "data-absent" to http://ehealth.sundhed.dk/cs/clinicalimpression-finding-codes 
 
-### ValueSets
+#### ValueSets
 
  
 * Added http://ehealth.sundhed.dk/vs/data-absent-reason 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added ehealth-servicerequest-statusHistory and ehealth-servicerequest-statusSchedule to ServiceRequest
 * ehealth-observation dataAbsentReason changed to http://ehealth.sundhed.dk/vs/data-absent-reason (required)
 
-## 2.7.0 (2023-03-29)
+### 2.7.0 (2023-03-29)
 
-### General changes
+#### General changes
 
 * Changed the description in section "Automatic NemSMS Notifications" for Ehealth-message. This is related to "CCR0167 Ingen automatisk NemSMS for ehealth-message med kategori message" from Release 13.
 * Changed the descriptions of ehealth-message category to reflect CCR0154 changes. 
 
-### Custom operations
+#### Custom operations
 
  
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Two new codes "AppointmentReminder" and "VideoAppointmentReminder" added to "ehealth-message-reasonCode" code system. 
 
-### ValueSets
+#### ValueSets
 
  
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * EpisodeOfCare is now optional on Ehealth-communication-request. 
@@ -1320,182 +1326,182 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * For categories "advice" and "notification", only Device-type senders are now allowed.
  
 
-## 2.6.0 (2023-01-16)
+### 2.6.0 (2023-01-16)
 
-### General changes
+#### General changes
 
 * Change ValueSet bindings from id to url (FUT1-6050)
 * Fix broken SearchParameter links in patient CapabilityStatement 
 
-### Custom operations
+#### Custom operations
 
  
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added http://ehealth.sundhed.dk/cs/message-reasonCode
 * Change supplement link in v3-TimingEvent to R4 link: http://terminology.hl7.org/ValueSet/v3-TimingEvent (FUT1-7461) 
 
-### ValueSets
+#### ValueSets
 
  
 * Updated http://ehealth.sundhed.dk/vs/message-reasonCode to include http://ehealth.sundhed.dk/cs/message-reasonCode
 * Removed codesystem http://ehealth.sundhed.dk/cs/device-types from valueset http://ehealth.sundhed.dk/vs/device-types 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * telecom.system valueset binding updated in CareTeam and Organization.
 
-## 2.5.0 (2022-10-25)
+### 2.5.0 (2022-10-25)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Updated http://ehealth.sundhed.dk/cs/task-category with new Danish descriptions. 
 
-### ValueSets
+#### ValueSets
 
  
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-missing-measurement The map controls whether an activity shall be subjected to missing measurements checks or not. 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 
-## 2.4.0 (2022-10-11)
+### 2.4.0 (2022-10-11)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added codesystem for tags: http://ehealth.sundhed.dk/cs/ehealth-system
 * Added "DI50: Hjertesvigt" concept to SKS CodeSystem
 * Moved "DZ76: Personer i kontakt med sundhedsvæsenet af andre årsager" to correct place in SKS CodeSystem hierarchi 
 
-### ValueSets
+#### ValueSets
 
  
 * Added "DI50: Hjertesvigt" to ehealth-conditions ValueSet 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Updated life cycle descriptions for ehealth-device and ehealth-deviceusestatement.
 
-## 2.3.0 (2022-09-27)
+### 2.3.0 (2022-09-27)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added codes to ehealth-clinicalimpression-finding-codes: no-effective-answer-significance and no-answer-significance-defined.
 * Updated definition of green-question-answer and yellow-question-answer codes in ehealth-clinicalimpression-finding-codes. 
 
-### ValueSets
+#### ValueSets
 
  
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added extension ehealth-questionnaireresponse-basis to ehealth-clinicalimpression for additional info regarding the finding. 
 
-### Search parameters
+#### Search parameters
 
  
 * Added search on 'about' on ehealth-message
 
-## 2022.2 (2022-06-30)
+### 2022.2 (2022-06-30)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added http://ehealth.sundhed.dk/cs/ehealth-clone-operation for Clone operation codes `major-version`, `minor-version` and `copy`
 * Updated SKS with new concepts from exttest
 * Updated some descriptions of DAK-E-Codes 
 
-### Naming systems
+#### Naming systems
 
  
 * Added http://ehealth.sundhed.dk/id/ehealth-environment as naming system for all ehealth environments 
 
-### ValueSets
+#### ValueSets
 
  
 * http://ehealth.sundhed.dk/vs/trigger-behavior now includes concept `one-or-more` instead of `any`
 * Updated http://ehealth.sundhed.dk/vs/conditions with new conditions from exttest 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 
-#### ActionGuidance
+##### ActionGuidance
 
  
 * Cardinality of ehealth-actionguidance-for changed to 0..* 
 
-#### View
+##### View
 
  
 * Cardinality of ehealth-view-for changed to 0..* 
 
-#### ActivityDefinition, PlanDefinition and Questionnaire
+##### ActivityDefinition, PlanDefinition and Questionnaire
 
  
 * Added extension ehealth-base as an Identifier to describe the first business-version of a resource for ehealth-activitydefinition, ehealth-plandefinition and ehealth-questionnaire in `ehealth-plandefinition.fsh`, `ehealth-activitydefinition.fsh` and `ehealth-questionnaire.fsh`
@@ -1503,38 +1509,38 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added extension ehealth-base-environment as Identifier to describe which ehealth environment a resource originate from for ehealth-activitydefinition, ehealth-plandefinition and ehealth-questionnaire in `ehealth-plandefinition.fsh`, `ehealth-activitydefinition.fsh` and `ehealth-questionnaire.fsh`
 * Added extension ehealth-employee-title as title directed at clinicians for ehealth-activitydefinition, ehealth-plandefinition and ehealth-questionnaire in `ehealth-activitydefinition.fsh`, `ehealth-plandefinition.fsh` and `ehealth-questionnaire.fsh` 
 
-#### Questionnaire
+##### Questionnaire
 
  
 * Added extension ehealth-usage as description directed at clinicians for ehealth-activitydefinition in `ehealth-questionnaire.fsh`
 * Added extension item.ehealth-questionnaire-shortText for ehealth-questionnaire in `ehealth-questionnaire.fsh`
 * Added more detailed description of Answer Significance to the Questionnaire profile. 
 
-#### PlanDefinition
+##### PlanDefinition
 
  
 * Added description of group-actions and timing to PlanDefinition intro
 
-## 2022.1 (2022-01-19)
+### 2022.1 (2022-01-19)
 
-### General changes
+#### General changes
 
 * Cleaned up some obselete references to ProcedureRequest
 * Added link to Documentreference Search in operations list
 
-### Custom operations
+#### Custom operations
 
 * Added description of output parameters for $get-patient-procedures 
 
-#### System operations
+##### System operations
 
  
 
-#### Instance operations
+##### Instance operations
 
  
 
-### Code systems
+#### Code systems
 
  
 * Added CodeSystem `http://ehealth.sundhed.dk/cs/action-type`
@@ -1543,20 +1549,20 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Added approved-view to CodeSystem: http://ehealth.sundhed.dk/cs/clinicalimpression-codes
 * Added citizen-view-approved to CodeSystem: http://ehealth.sundhed.dk/cs/clinicalimpression-decision-codes
 
-### ValueSets
+#### ValueSets
 
 * Added ValueSet `http://ehealth.sundhed.dk/vs/action`
 * Added ValueSet `http://ehealth.sundhed.dk/vs/trigger-behavior`
 * Added ValueSet `http://ehealth.sundhed.dk/vs/trigger-enablement-code`
 
-### ConceptMaps
+#### ConceptMaps
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * Removed mediaInvestigationItem from `ehealth-clinicalimpression.fsh`
 * Added ehealth-media as option for investigation.item in `ehealth-clinicalimpression.fsh`
 
-#### ActionGuidiance and View
+##### ActionGuidiance and View
 
 * Both ActonGuidance and View extends Basic FHIR resource. New added extensions common for both: 
 * actionguidance-view-title - http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-actionguidance-view-title
@@ -1577,15 +1583,15 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * view-for - http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-view-for
  
 
-#### ClinicalImpression
+##### ClinicalImpression
 
 * Added extension: ehealth-clinicalimpression-viewInvestigationItem
 
-#### Questionnaire
+##### Questionnaire
 
 * added new xhtml extensions
 
-#### QuestionnaireAdvanced
+##### QuestionnaireAdvanced
 
 * QuestionnaireAdvanced extends EHealthQuestionnaire with new added extensions: 
 * calculatedExpression - http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression
@@ -1594,50 +1600,50 @@ Extension `ehealth-managing-organization` added by CCR0333 is mandatory (cardina
 * Variable - http://hl7.org/fhir/StructureDefinition/variable
  
 
-#### PlanDefinition
+##### PlanDefinition
 
 * added extensions to PlanDefinition to enable actions performed by the planDefinition along with the conditions for the action 
 * Action ActionTrigger - Profile http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-actionTrigger
 * TriggerCondition - Profile http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-triggerCondition
  
 
-#### ServiceRequest
+##### ServiceRequest
 
 * added extension to ServiceRequest to enable a reaction to trigger conditions expressed in other activities. 
 * TriggerEnablementCode - profile http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-trigger-enablement-code
  
 
-#### Task
+##### Task
 
 * Clarified the use of Task.focus element
 
-## 2021.3 (2021-10-28)
+### 2021.3 (2021-10-28)
 
-### General changes
+#### General changes
 
 The changes described here are those beyond changes made with the FHIR R4 migration (see section Changes with FHIR R4 Migration).
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added CodeSystem `http://ehealth.sundhed.dk/cs/questionnaire-item-significance-indicator`
 
-### ValueSets
+#### ValueSets
 
 * Added ValueSet `http://ehealth.sundhed.dk/vs/questionnaire-item-control`
 * Added ValueSet `http://ehealth.sundhed.dk/vs/questionnaire-item-significance-indicator`
 * Added ValueSet `http://ehealth.sundhed.dk/vs/questionnaire-item-image-format`
 
-### ConceptMaps
+#### ConceptMaps
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### Questionnaire
+##### Questionnaire
 
 * Added extensions to Questionnaire Item to support small images on items and answer options, as well as item control, answer significance and answer conditions: 
 * Item Image - Profile http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-appointment
@@ -1646,71 +1652,71 @@ The changes described here are those beyond changes made with the FHIR R4 migrat
 * AnswerCondition - Profile http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-answer-Condition
  
 
-#### StructureDefinition ehealth-modifier-role and ehealth-recommendation
+##### StructureDefinition ehealth-modifier-role and ehealth-recommendation
 
 * Replaced TBD in StructureDefinitions ehealth-modifier-role and ehealth-recommendation
 
-### Changes with FHIR R4 Migration
+#### Changes with FHIR R4 Migration
 
 The entire eHealth Implementation Guide has been migrated from FHIR STU3 to FHIR R4. Core migration changes described in `https://www.hl7.org/fhir/r4/diff.html` are mentioned in the changelog entries below only when significant to eHealth use. For instance, such mentioning could be that another FHIR element, possible introduced with FHIR R4, is now used instead of a FHIR STU3 element.
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
-### ValueSets
+#### ValueSets
 
 * Removed ValueSet with url http://ehealth.sundhed.dk/vs/it-selfreliance as not used and defined using system SNOMED CT but non-SNOMED CT concepts. 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added extension workflow-episodeOfCare to reintroduce reference to EpisodeOfCare (as removed with FHIR R4). This extension is added to all clinical resources that previously had a context reference. The episodeOfCare reference is now mandatory in all cases.
 
-#### Communication (ehealth-message)
+##### Communication (ehealth-message)
 
 * Added search parameter 'episodeOfCare' for querying extension http://hl7.org/fhir/StructureDefinition/workflow-episodeOfCare
 
-#### Appointment
+##### Appointment
 
 * Element 'reasonCode' is used instead of 'reason' as that har been removed in FHIR R4
 * serviceType must now be set depending on the value of meta/profile (with system "http://ehealth.sundhed.dk/cs/appointment-servicetype" for all codes):
 
-#### Patient
+##### Patient
 
 * Now inherits from dk-core Patient: https://build.fhir.org/ig/hl7dk/dk-core//StructureDefinition-dk-core-patient.html
 * This means that earlier ehealth-patient extensions are replaced by corresponding dk-core extensions
 * Also, earlier CRN/CPR slicing on identifier, telecom, and address is replaced by the corresponding dk-core slicing
 
-#### CarePlan
+##### CarePlan
 
-#### DeviceUseStatement
+##### DeviceUseStatement
 
 * No change: FHIR STU3 element whenUsed period to be modelled through element timing (as whenUsed removed in FHIR R4).
 
-#### ProcedureRequest
+##### ProcedureRequest
 
 * Removed in FHIR R4. Replaced by ServiceRequest
 
-#### ServiceRequest
+##### ServiceRequest
 
 * Added and adapted as replacement for ProcedureRequest
 
-## 2021.2 (2021-05-05)
+### 2021.2 (2021-05-05)
 
-#### System operations
+##### System operations
 
 * Added description and example of `-s-get-patient-procedures` operation
 
-### Code systems
+#### Code systems
 
 * Added new code `mg/L` to `http://ehealth.sundhed.dk/cs/ehealth-ucum-printsymbol-supplement`
 * Added new code `Cel` to `http://ehealth.sundhed.dk/cs/ehealth-ucum-printsymbol-supplement`
@@ -1731,7 +1737,7 @@ The entire eHealth Implementation Guide has been migrated from FHIR STU3 to FHIR
 * Removed concepts marked as deprecated from code system `http://ehealth.sundhed.dk/cs/careteam-participant-role`
 * Removed concepts marked as deprecated from code system `http://ehealth.sundhed.dk/cs/oio-bpp-roles` 
 
-### ValueSets
+#### ValueSets
 
  
 * Added new valueSet: `http://ehealth.sundhed.dk/vs/goal-description`
@@ -1740,7 +1746,7 @@ The entire eHealth Implementation Guide has been migrated from FHIR STU3 to FHIR
 * Changed valueSet: `http://ehealth.sundhed.dk/vs/ehealth-provenance-policies`
 * Changed valueSet: `http://ehealth.sundhed.dk/vs/facility-type-codes` 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added mapping for code `mg/L` to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-ucum-to-printsymbol`
@@ -1764,105 +1770,105 @@ The entire eHealth Implementation Guide has been migrated from FHIR STU3 to FHIR
 * Removed mapping for code `urn:dk:sundhed:ehealth:role:incident_locator` in `http://ehealth.sundhed.dk/ConceptMap/oio-bpp-roles-to-careteam-participant-roles`
 * Removed mapping for code `urn:dk:sundhed:ehealth:role:user_administrator` in `http://ehealth.sundhed.dk/ConceptMap/oio-bpp-roles-to-careteam-participant-roles` 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * Added ehealth-goal profile. Used to specify reference base values for relative reference ranges.
 * Added new extension: ehealth-resolved-timing to Observation, QuestionnaireResponse, Media
 
-## 2020.8 (2021-01-12)
+### 2020.8 (2021-01-12)
 
-### Code systems
+#### Code systems
 
 * Added `http://ehealth.sundhed.dk/cs/ehealth-usage-context-type` 
 
-### ValueSets
+#### ValueSets
 
  
 * Added `http://ehealth.sundhed.dk/vs/ehealth-usage-context-type`
 * Expanded `http://ehealth.sundhed.dk/vs/clinicalimpression-finding-codes` with `http://ehealth.sundhed.dk/vs/observation-codes` 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type`
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### Appointment (ehealth-appointment)
+##### Appointment (ehealth-appointment)
 
 * Added search parameter intended-audience
 * Added performing organization to appointments in order to support export of CDA's. Use is required when stating legal basis
 
-#### Video appointment (ehealth-videoappointment)
+##### Video appointment (ehealth-videoappointment)
 
 * Added performing organization to appointments in order to support export of CDA's. Use is required when stating legal basis
 
-#### Group appointment (ehealth-group-appointment)
+##### Group appointment (ehealth-group-appointment)
 
 * Initial version
 
-#### Group video appointment (ehealth-group-videoappointment)
+##### Group video appointment (ehealth-group-videoappointment)
 
 * Initial version
 
-#### Creator (ehealth-creator)
+##### Creator (ehealth-creator)
 
 * Initial version
 
-#### Assigning careteam (ehealth-assigning-careteam)
+##### Assigning careteam (ehealth-assigning-careteam)
 
 * Initial version
 
-#### Registration deadline (ehealth-registration-deadline)
+##### Registration deadline (ehealth-registration-deadline)
 
 * Initial version
 
-#### Min participants (ehealth-min-participants)
+##### Min participants (ehealth-min-participants)
 
 * Initial version
 
-#### Library (eHealth-library)
+##### Library (eHealth-library)
 
 * Changed valueset binding for useContext to `http://ehealth.sundhed.dk/vs/ehealth-usage-context-type`
 
-## 2020.7 (2020-10-28)
+### 2020.7 (2020-10-28)
 
-### Code systems
+#### Code systems
 
 * Added `http://ehealth.sundhed.dk/cs/overviewUsageMode` 
 
-### ValueSets
+#### ValueSets
 
  
 * Added `http://ehealth.sundhed.dk/vs/overviewUsageMode`
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * Added extension `OverviewUsageMode`
 
-#### Appointments (ehealth-appointment)
+##### Appointments (ehealth-appointment)
 
 * Removed organization as an option for being listed as responsible on all appointments
 
-#### Video appointments (ehealth-videoappointment)
+##### Video appointments (ehealth-videoappointment)
 
 * Made responsible mandatory on video appointments
 * Removed organization as an option for being listed as responsible on all appointments
 
-#### Questionnaire
+##### Questionnaire
 
 * Added extension OverviewUsageMode to item
 
-#### PlanDefinition
+##### PlanDefinition
 
 * Added extension OverviewUsageMode to action
 
-#### Defined question (ehealth-definedquestion)
+##### Defined question (ehealth-definedquestion)
 
 * Initial version
 
-### Code systems
+#### Code systems
 
 * Added new code `1/30sec` to `http://ehealth.sundhed.dk/cs/ehealth-ucum-printsymbol-supplement`
 * Added new system `http://ehealth.sundhed.dk/cs/ehealth-unit-code` with code `1/30sec`
@@ -1877,154 +1883,154 @@ The entire eHealth Implementation Guide has been migrated from FHIR STU3 to FHIR
 * Added new code `yellow-question-answer` to `http://ehealth.sundhed.dk/cs/clinicalimpression-finding-codes`
 * Added new code `green-question-answer` to `http://ehealth.sundhed.dk/cs/clinicalimpression-finding-codes`
 
-### ValueSets
+#### ValueSets
 
 * Added new valueSet `http://ehealth.sundhed.dk/vs/ehealth-unit` to include the valueSets `http://ehealth.sundhed.dk/vs/ehealth-unit-code` and `http://hl7.org/fhir/ValueSet/ucum-common`
 * Added new valueSet `http://ehealth.sundhed.dk/vs/ehealth-unit-code` to include the system `http://ehealth.sundhed.dk/cs/ehealth-unit-code`
 * Changed includes in `http://ehealth.sundhed.dk/vs/task-category` to include the system `http://ehealth.sundhed.dk/cs/task-category` instead of the concepts individually
 
-### ConceptMaps
+#### ConceptMaps
 
 * Added new group in `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum`
 * Added new group in `http://ehealth.sundhed.dk/ConceptMap/conceptmap-ucum-to-printsymbol`
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### Reference range (ehealth-referenceRange)
+##### Reference range (ehealth-referenceRange)
 
 * ehealth-referenceRange, used in ActivityDefinition and ProcedureRequest, definitions have been added to clarify that low and high values are inclusive, just like they are on Observation.referenceRange
 
-#### Questionnaire
+##### Questionnaire
 
 * Updated introduction to describe use of minOccurs and maxOccurs.
 
-## 2020.6.1 (2020-09-04)
+### 2020.6.1 (2020-09-04)
 
-### Code systems
+#### Code systems
 
 * Added `http://ehealth.sundhed.dk/cs/ehealth-ucum-printsymbol-supplement` 
 
-### ValueSets
+#### ValueSets
 
  
 * Added `http://ehealth.sundhed.dk/vs/ehealth-ucum-printsymbol-supplement` 
 
-### ConceptMaps
+#### ConceptMaps
 
  
 * Added `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum`
 * Added `http://ehealth.sundhed.dk/ConceptMap/conceptmap-ucum-to-printsymbol`
 
-## 2020.6 (2020-08-20)
+### 2020.6 (2020-08-20)
 
-### General changes
+#### General changes
 
-### Custom operations
+#### Custom operations
 
 * added plandefinition-export and plandefinition-import 
 
-### Code systems
+#### Code systems
 
  
 * Added new code `CalibrationNeeded` to `http://ehealth.sundhed.dk/cs/task-category`
 * Added new code `OpenSSLOrder` to `http://ehealth.sundhed.dk/cs/task-category` 
 
-### ValueSets
+#### ValueSets
 
  
 * Added new code `CalibrationNeeded` to `http://ehealth.sundhed.dk/vs/task-category`
 * Removed code `313299006` from `http://ehealth.sundhed.dk/vs/conditions`
 * Added new code `OpenSSLOrder` to `http://ehealth.sundhed.dk/vs/task-category` 
 
-### SearchParameters
+#### SearchParameters
 
  
 * added careteamParticipant as search parameter on Appointments 
 
-### Resource/profile changes
+#### Resource/profile changes
 
  
 * added minimum requirement of 1 identifier for eHealth-Organization
 * added administrative-status required on eHealth-Message
 * DeviceMetric.type and DeviceMetric.unit strength changed from 'preferred' to 'required'
 
-## 2020.5 (2020-06-25)
+### 2020.5 (2020-06-25)
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### Patient
+##### Patient
 
 * Fixed krs profile name and slicing on identifier
 * Opened up that patients does not necessarily have an address (the case for patients with name and address protection)
 
-#### Careplan
+##### Careplan
 
 * Added teamSchedule and statusSchedule
 
-#### EpisodeOfCare
+##### EpisodeOfCare
 
 * Added teamSchedule and statusSchedule
 
-#### CommunicationRequest
+##### CommunicationRequest
 
 * Changed cardinality of BasedOn to 0..1
 
-## 2020.4 (2020-05-25)
+### 2020.4 (2020-05-25)
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
 * Changed description and example of `-s-persist-login` operation
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### Appointment (ehealth-appointment / ehealth-videoappointment)
+##### Appointment (ehealth-appointment / ehealth-videoappointment)
 
 * Changed binding to correct jurisdiction valueset is now enforced
 
-#### Organization (ehealth-organization)
+##### Organization (ehealth-organization)
 
 * Added description of extension organization-source to intro
 
-## 2020.3 (2020-04-30)
+### 2020.3 (2020-04-30)
 
-### Custom operations
+#### Custom operations
 
-#### Instance operations
+##### Instance operations
 
 * Updated descriptions for reporting operations
 * Added traverse-to-sor instance operation
 
-## 2020.2 (2020-03-27)
+### 2020.2 (2020-03-27)
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
 * Added description and example of `-s-persist-login` operation
 
-#### Instance operations
+##### Instance operations
 
 * Changes to CodeSystem, ValueSet, ConceptMap and NamingSystem are limited to those not entirely defined through the terminology administration application.
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### Device (ehealth-device)
+##### Device (ehealth-device)
 
 * Changed so status is mandatory
 
-#### Observation (ehealth-observation)
+##### Observation (ehealth-observation)
 
 * Changed so device is not mandatory
 
-#### Task (ehealth-task)
+##### Task (ehealth-task)
 
 * Changed introduction to reflect Task elements for resources created by automated processing.
 
-## 2020.1 (2020-02-04)
+### 2020.1 (2020-02-04)
 
-### General changes
+#### General changes
 
 * Changed wording in Reader's Guide on value sets and code systems
 * Added capability statement for Document Query Service
@@ -2033,13 +2039,13 @@ The entire eHealth Implementation Guide has been migrated from FHIR STU3 to FHIR
 
 Example operations updated.
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added `urn:oid:1.2.208.184.100.9`
 * Added `urn:oid:1.2.208.184.100.10`
@@ -2063,7 +2069,7 @@ Example operations updated.
 * Updated `urn:oid:1.2.208.184.100.8`
 * Removed `http://ehealth.sundhed.dk/cs/practitioner-role`
 
-### ValueSets
+#### ValueSets
 
 * Added `http://sundhedsdatastyrelsen.dk/terminologi/dk-ihe-eventcodelists-vs`
 * Added `http://sundhedsdatastyrelsen.dk/terminologi/dk-ihe-classcode-vs`
@@ -2088,16 +2094,16 @@ Example operations updated.
 * Included ValueSet `http://ehealth.sundhed.dk/vs/observation-codes` in ValueSet `http://ehealth.sundhed.dk/vs/activitydefinition-code`
 * Removed `http://ehealth.sundhed.dk/vs/practitioner-role`
 
-### NamingSystems
+#### NamingSystems
 
 * Added ehealth-identifier - **An identifier used internally in eHealth, possibly used for identifiers when transforming to CDA document representations of resources**
 
-### ConceptMaps
+#### ConceptMaps
 
 * Removed `http://fhir.ch/ig/ch-core/ConceptMap/maritalstatus-ech11-to-fhir`
 * Added `http://ehealth.sundhed.dk/ConceptMap/oio-bpp-roles-to-careteam-participant-roles`
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * Added deceased extension for use on `Person` when doing `Person$match`
 * Removed `http://ehealth.sundhed.dk/cs/practitioner-role` profile
@@ -2107,11 +2113,11 @@ Example operations updated.
 
 * Added extension `telecom`
 
-#### ActivityDefinition (ehealth-activitydefinition)
+##### ActivityDefinition (ehealth-activitydefinition)
 
 * ActivityDefinition.jurisdiction bound to ValueSet "http://ehealth.sundhed.dk/vs/jurisdiction"
 
-#### Appointment (ehealth-appointment)
+##### Appointment (ehealth-appointment)
 
 * Updated introduction to describe group-id
 * Added 
@@ -2130,27 +2136,27 @@ Example operations updated.
  
  
 
-#### AppointmentResponse (ehealth-appointmentresponse)
+##### AppointmentResponse (ehealth-appointmentresponse)
 
 * Removed
 
-#### EpisodeOfCare (ehealth-episodeofcare)
+##### EpisodeOfCare (ehealth-episodeofcare)
 
 * Updated introduction to mention correct initial status
 
-#### CommunicationRequest (ehealth-communication-request)
+##### CommunicationRequest (ehealth-communication-request)
 
 * Added introduction
 
-#### DeviceMetric (ehealth-devicemetric)
+##### DeviceMetric (ehealth-devicemetric)
 
 * Changed valueset binding for type/unit to http://ehealth.sundhed.dk/vs/device-measurement-unit
 
-#### Library (ehealth-library)
+##### Library (ehealth-library)
 
 * Library.jurisdiction bound to ValueSet `http://ehealth.sundhed.dk/vs/jurisdiction`
 
-#### Message (ehealth-message)
+##### Message (ehealth-message)
 
 * Updated introduction to explain use of group-id
 * Added 
@@ -2161,32 +2167,32 @@ Example operations updated.
 * Communication.reasonCode.coding
  
 
-#### Organization (ehealth-organization)
+##### Organization (ehealth-organization)
 
 * Updated introduction to mention organizations not maintained by SOR or STS-ORG registries
 
-#### Observation (ehealth-observation)
+##### Observation (ehealth-observation)
 
 * Changed element `Observation.component.code` value set binding to `http://ehealth.sundhed.dk/vs/observation-codes`
 * Changed strength of `Observation.component.code` value set binding to "required"
 * `Observation.component.referenceRange.type` was changed to `http://ehealth.sundhed.dk/vs/reference-range-type`
 * `Observation.component.value[x]` was changed to contain either `Quantity` or `CodeableConcept`
 
-#### PlanDefinition (ehealth-plandefinition)
+##### PlanDefinition (ehealth-plandefinition)
 
 * PlanDefinition.jurisdiction bound to ValueSet `http://ehealth.sundhed.dk/vs/jurisdiction`
 
-#### Questionnaire (ehealth-questionnaire)
+##### Questionnaire (ehealth-questionnaire)
 
 * Profiled 
 * Questionnaire.jurisdiction
  
 
-#### Task (ehealth-task)
+##### Task (ehealth-task)
 
 * Updated intro description
 
-#### VideoAppointment (ehealth-videoappointment)
+##### VideoAppointment (ehealth-videoappointment)
 
 * Updated introduction to mention vmr-uri, host pin code, group id
 * Added 
@@ -2202,19 +2208,19 @@ Example operations updated.
  
  
 
-### Events
+#### Events
 
 * Added description of EHealthContextEvent
 
-## 2019.6.1 (2019-12-04)
+### 2019.6.1 (2019-12-04)
 
-### Code systems
+#### Code systems
 
 * All `CodeSystem` migrated to `active` status
 * Added `http://ehealth.sundhed.dk/cs/oio-organization-type`
 * Added `http://ehealth.sundhed.dk/cs/oio-bpp-roles`
 
-### ValueSets
+#### ValueSets
 
 * All `ValueSet` migrated to `active` status
 * Added `http://ehealth.sundhed.dk/vs/oio-organization-type`
@@ -2222,23 +2228,23 @@ Example operations updated.
 * Changed include of `http://hl7.org/fhir/ValueSet/practitioner-role` in `ehealth-practitioner-role` to be of type `valueSet` instead of `system`
 * Included ValueSet `http://hl7.org/fhir/ValueSet/metric-category` in ValueSet `http://ehealth.sundhed.dk/vs/ssl-catalogue-item-annotations`
 
-### ConceptMaps
+#### ConceptMaps
 
 * All `ConceptMap` migrated to `active` status
 * Added `oiobpp-roles-to-participant-role`
 
-### Resource/profile changes
+#### Resource/profile changes
 
 * Added CommunicationRequest profile
 
-#### Appointment (ehealth-appointment)
+##### Appointment (ehealth-appointment)
 
 * Max. one CareTeam per participant (0..n by mistake)
 * Organization no longer possible as responsible
 * Added extension for (optional) group-id to correlate different appointments
 * Added search parameter for group-id
 
-#### VideoAppointment (ehealth-videoappointment)
+##### VideoAppointment (ehealth-videoappointment)
 
 * Max. one CareTeam per participant (0..n by mistake)
 * At most one responsible party (was 0..n by mistake)
@@ -2246,7 +2252,7 @@ Example operations updated.
 * Added extension for (optional) group-id to correlate different video appointments
 * Added search parameter for group-id
 
-#### Message (ehealth-message)
+##### Message (ehealth-message)
 
 * Added "title" extension to allow message "subject"
 * Maximum allow 1 senderCareTeam/recipientCareTeam (multiple were allowed earlier by error)
@@ -2255,9 +2261,9 @@ Example operations updated.
 * Fixed search parameter for restriction-category
 * Added search parameter for group-id
 
-## 2019.6 (2019-11-08)
+### 2019.6 (2019-11-08)
 
-### General changes
+#### General changes
 
 * Added list of error messages
 * Added missing operations in operations tables for capability statements (issue fixed by new release of IG Publisher tool used for generating this Implementation Guide)
@@ -2275,9 +2281,9 @@ Example operations updated.
 * Removed ehealth-appointmentresponse profile
 * Removed ehealth-detached-provenance (FUT1-2623 and FUT1-2734)
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
 * Changed description of `-s-create-episode-of-care`
 * Added description and example of `-s-is-context-allowed` operation
@@ -2285,9 +2291,9 @@ Example operations updated.
 * Changed description of `createPatient`
 * Added description of `match` on Person
 
-#### Instance operations
+##### Instance operations
 
-### Code systems
+#### Code systems
 
 * Added `http://ehealth.sundhed.dk/cs/library-type` defining code `automated-processing`
 * Added `http://ehealth.sundhed.dk/cs/device-safety`
@@ -2327,7 +2333,7 @@ Example operations updated.
 * Added new specialty codes `394537008`, `394577000`, `394579002`, `394580004`, `394581000`, `394582007`, `394583002`, `394584008`, `394585009`, `394587001`, `394588006`, `394589003`, `394591006`, `394592004`, `394594003`, `394596001`, `394600006`, `394601005`, `394603008`, `394604002`, `394605001`, `394608004`, `394609007`, `394610002`, `394611003`, `394612005`, `394801008`, `394803006`, `394805004`, `394807007`, `394809005`, `394810000`, `394811001`, `394812008`, `394821009`, `394914008`, `394915009`, `408443003`, `408448007`, `408454008`, `408463005`, `408472002`, `418112009`, `419192003`, `421661004`, `551411000005104`, `554011000005107`, `773568002` to `http://snomed.info/sct`
 * Changed `http://ehealth.sundhed.dk/cs/derived-quality-base` so the codes are not in all caps
 
-### ValueSets
+#### ValueSets
 
 * Added `http://ehealth.sundhed.dk/vs/library-type` including code `automated-processing`
 * Added `http://ehealth.sundhed.dk/vs/device-measurement-unit`
@@ -2359,14 +2365,14 @@ Example operations updated.
 * Added SNOMED CT codes `449171008` and `448225001` to `http://ehealth.sundhed.dk/cs/clinicalimpression-finding-codes`
 * Changed `http://ehealth.sundhed.dk/vs/ehealth-provenance-policies` added new policy : `http://ehealth.sundhed.dk/policy/ehealth/reuse-of-measurement-chosen-by-citizen`
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### ActivityDefinition (ehealth-activitydefinition)
+##### ActivityDefinition (ehealth-activitydefinition)
 
 * Added ehealth-reuseCriteria extension
 * Added sharingPolicy extension
 
-#### Appointment (ehealth-appointment & ehealth-videoappointment)
+##### Appointment (ehealth-appointment & ehealth-videoappointment)
 
 * Location is no longer required
 * Changed description due to new cardinalities
@@ -2377,7 +2383,7 @@ Example operations updated.
 * Added FhirPath constraint that assert responsible is always part of the participants
 * Updated intro
 
-#### CarePlan (ehealth-careplan)
+##### CarePlan (ehealth-careplan)
 
 * Removed extension `responsibilitySummary`
 * Removed extension `responsibleHistory`
@@ -2385,7 +2391,7 @@ Example operations updated.
 * Added extension `careTeamHistory`
 * Updated intro
 
-#### CareTeam (ehealth-careteam)
+##### CareTeam (ehealth-careteam)
 
 * Added `reasonCode`
 * Changed cardinality of element `subject` to 0..0
@@ -2394,7 +2400,7 @@ Example operations updated.
 * Changed cardinality of element `status` to 1..1
 * Updated intro
 
-#### ClinicalImpression (ehealth-clinicalimpression)
+##### ClinicalImpression (ehealth-clinicalimpression)
 
 * Added extension `careplan`
 * Added extension `decisionContext`
@@ -2406,7 +2412,7 @@ Example operations updated.
 * Removed option "eHealth-Observation" from `finding.item`
 * Updated intro
 
-#### Communication (ehealth-communication)
+##### Communication (ehealth-communication)
 
 * Added extension `senderCareTeam`
 * Added extension `restrictionCategory`
@@ -2418,16 +2424,16 @@ Example operations updated.
 * Possible to use CareTeam as recipient using extension
 * Updated intro
 
-#### Composition (ehealth-composition)
+##### Composition (ehealth-composition)
 
 * Change so references can be bundled or contained
 * Updated intro
 
-#### Consent (ehealth-consent)
+##### Consent (ehealth-consent)
 
 * Added general resource description
 
-#### EpisodeOfCare (ehealth-episodeofcare)
+##### EpisodeOfCare (ehealth-episodeofcare)
 
 * Removed extension `careManagers`
 * Removed extension `careManagersHistory`
@@ -2437,7 +2443,7 @@ Example operations updated.
 * Added extension `teamHistory`
 * Updated intro
 
-#### Library (ehealth-library)
+##### Library (ehealth-library)
 
 * Removed extension `basedOn`
 * Removed extension `parameterBinding`
@@ -2445,12 +2451,12 @@ Example operations updated.
 * Updated general resource description
 * Changed `Library.type` value set reference to `http://ehealth.sundhed.dk/vs/library-type` - to allow value `automated-processing`. Changed to be required.
 
-#### Media (ehealth-media)
+##### Media (ehealth-media)
 
 * Removed sharingPolicy extension
 * Changed cardinality of element `occurence[x]` to 1..1
 
-#### Message (ehealth-message)
+##### Message (ehealth-message)
 
 * Added CareTeam as recipient/sender option and changed sender/recipient requirement to 0
 * Only one recipient is allowed
@@ -2462,14 +2468,14 @@ Example operations updated.
 * Restricted value set for status (ehealth-status)
 * Added "priority" extension with value set as specified in R4 spec (but not included in R3)
 
-#### Observation (ehealth-observation)
+##### Observation (ehealth-observation)
 
 * Observation.referenceRange.type was changed to `http://ehealth.sundhed.dk/vs/reference-range-type`
 * Observation.context reference to Encounter was added
 * Removed sharingPolicy extension
 * Updated intro
 
-#### Organization (ehealth-organization)
+##### Organization (ehealth-organization)
 
 * Added extension `cvrNumber`
 * Added extension `regionCode`
@@ -2485,7 +2491,7 @@ Example operations updated.
 * Renamed extension element `contact.telecom.value` to `contact.telecom.telecomValue`
 * Changed cardinality of extension element `contact.telecom.telecomValue` inside extension to min 1
 
-#### Patient (ehealth-patient)
+##### Patient (ehealth-patient)
 
 * Added PATCH example
 * Added municipality code CodeSystem (DK: kommunekoder)
@@ -2496,137 +2502,137 @@ Example operations updated.
 * Changed referenced resources to use aggregation type "referenced"
 * Removed functional-capacity extension (not to be used for now)
 
-#### PlanDefinition (ehealth-plandefinition)
+##### PlanDefinition (ehealth-plandefinition)
 
 * Removed `role`
 * Updated intro
 
-#### ProcedureRequest (ehealth-procedurerequest)
+##### ProcedureRequest (ehealth-procedurerequest)
 
 * Added ehealth-reuseCriteria extension
 * Added sharingPolicy extension
 * Updated intro
 
-#### Provenance (ehealth-provenance)
+##### Provenance (ehealth-provenance)
 
 * Added value set link for element `Provenance.agent.role` (issue fixed by new release of IG Publisher tool used for generating this Implementation Guide)
 * Added optional dateTimeOfReusedEntity
 * Updated intro
 
-#### Questionnaire (ehealth-questionnaire)
+##### Questionnaire (ehealth-questionnaire)
 
 * Removed `reuseCriteria` extension
 
-#### Questionnaire reuseCriteria (ehealth-questionnaire-reuseCriteria)
+##### Questionnaire reuseCriteria (ehealth-questionnaire-reuseCriteria)
 
 * Renamed to `ehealth-reuseCriteria`
 
-#### QuestionnaireResponse (ehealth-questionnaireresponse)
+##### QuestionnaireResponse (ehealth-questionnaireresponse)
 
 * Changed cardinality of element `authored` to 1..1
 
-#### ReuseCriteria (ehealth-reuseCriteria)
+##### ReuseCriteria (ehealth-reuseCriteria)
 
 * Removed `dataActuality` (integer) & `dataActualityUnit` (timing)
 * Added `dataActuality` (1 .. 1) consisting of a FHIR Duration.
 * Renamed `operationQuality` to `usageQuality`
 * Renamed `dataQuality` to `deviceMeasuringQuality`
 
-#### Task (ehealth-task)
+##### Task (ehealth-task)
 
 * Added extension `restriction-category`
 * Remove Organization as possible task-responsible
 
-## 2019.5.3 (2019-06-07)
+### 2019.5.3 (2019-06-07)
 
-### General changes
+#### General changes
 
 * Titles and headlines made more homogeneous
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### ActivityDefinition (ehealth-activitydefinition)
-
-* Added general resource description
-
-#### Condition (ehealth-condition)
+##### ActivityDefinition (ehealth-activitydefinition)
 
 * Added general resource description
 
-#### Media (ehealth-media)
+##### Condition (ehealth-condition)
+
+* Added general resource description
+
+##### Media (ehealth-media)
 
 * Enhanced resource description
 
-#### Patient (ehealth-patient)
+##### Patient (ehealth-patient)
 
 * Added general resource description
 
-#### Practitioner (ehealth-practitioner)
+##### Practitioner (ehealth-practitioner)
 
 * Added general resource description
 
-#### ProcedureRequest (ehealth-procedurerequest)
+##### ProcedureRequest (ehealth-procedurerequest)
 
 * Added general resource description
 
-#### RelatedPerson (ehealth-relatedperson)
+##### RelatedPerson (ehealth-relatedperson)
 
 * Added general resource description
 
-## 2019.5.2 (2019-05-29)
+### 2019.5.2 (2019-05-29)
 
-### General changes
+#### General changes
 
 * Added note to General Guidance on Coding code and system must be provided despite being optional in FHIR
 
-### Code systems
+#### Code systems
 
 * Added new codes `22232009`, `394761003`, `550881000005103`, `547211000005108`, `550851000005109` to `http://snomed.info/sct`
 * Updated description of values in `http://ehealth.sundhed.dk/cs/ehealth-quality-types` to define relation to valid quality codes.
 
-### ValueSets
+#### ValueSets
 
 * Added `http://ehealth.sundhed.dk/vs/organization-type`
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### ActivityDefinition (ehealth-activitydefinition)
+##### ActivityDefinition (ehealth-activitydefinition)
 
 * Added definition of `minimumQuality`
 * Added definition of `modifierRole`
 * Changed definition of `reference`
 * Changed referenced resources to use aggregation type "referenced"
 
-#### Appointment (ehealth-appointment)
+##### Appointment (ehealth-appointment)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### AppointmentResponse (ehealth-appointmentresponse)
+##### AppointmentResponse (ehealth-appointmentresponse)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### CarePlan (ehealth-careplan)
+##### CarePlan (ehealth-careplan)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### CareTeam (ehealth-careteam)
+##### CareTeam (ehealth-careteam)
 
 * Changed description, reflecting that current use of CareTeam is not tied to patient
 * Changed referenced resources to use aggregation type "referenced"
 
-#### Communication (ehealth-communication)
+##### Communication (ehealth-communication)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### Composition (ehealth-composition)
+##### Composition (ehealth-composition)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### Provenance (ehealth-detached-provenance)
+##### Provenance (ehealth-detached-provenance)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### Device (ehealth-device)
+##### Device (ehealth-device)
 
 * Updated resource description
 * Updated description of `privatelyOwned`
@@ -2634,116 +2640,116 @@ Example operations updated.
 * Changed cardinality for `patient` to 0..0
 * Changed referenced resources to use aggregation type "referenced"
 
-#### DeviceMetric (ehealth-devicemetric)
+##### DeviceMetric (ehealth-devicemetric)
 
 * Updated resource description
 
-#### DeviceUseStatement (ehealth-deviceusestatement)
+##### DeviceUseStatement (ehealth-deviceusestatement)
 
 * Added resource description
 * Added extension `context` reference to CarePlan
 
-#### DocumentReference (ehealth-documentreference)
+##### DocumentReference (ehealth-documentreference)
 
 * Added resource description
 * Changed referenced resources to use aggregation type "referenced"
 
-#### GuidanceResponse (ehealth-guidanceresponse)
+##### GuidanceResponse (ehealth-guidanceresponse)
 
 * Added introduction
 * Changed referenced resources to use aggregation type "referenced"
 * Changed element `module` to use aggregation types "referenced" and "contained"
 
-#### Library (ehealth-library)
+##### Library (ehealth-library)
 
 * Added extension `modifierRole`
 
-#### Organization (ehealth-organization)
+##### Organization (ehealth-organization)
 
 * Added description of `telecomCustodian`, `telecomSystem` and `telecomValue`
 * Updated introduction
 * Updated description of `relatedTo.target`
 * Changed element `type` value set binding to `http://ehealth.sundhed.dk/vs/organization-type`
 
-#### Media (ehealth-media)
+##### Media (ehealth-media)
 
 * Added Encounter as possible reference type for `context`
 
-#### RelatedPerson (ehealth-patient-relatedPerson)
+##### RelatedPerson (ehealth-patient-relatedPerson)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### PlanDefinition (ehealth-plandefinition)
+##### PlanDefinition (ehealth-plandefinition)
 
 * Added definition of `modifierRole`
 * Added definition of `role`
 * Changed referenced resources to use aggregation type "referenced"
 
-#### Provenance (ehealth-provenance)
+##### Provenance (ehealth-provenance)
 
 * Added resource description
 * Changed referenced resources to use aggregation type "referenced"
 
-#### QuestionnaireResponse (ehealth-questionnaireresponse)
+##### QuestionnaireResponse (ehealth-questionnaireresponse)
 
 * Updated descriptions of `quality.qualityType` and `quality.qualityCode`.
 * Changed referenced resources to use aggregation type "referenced"
 
-#### RelatedPerson (ehealth-relatedperson)
+##### RelatedPerson (ehealth-relatedperson)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### Task (ehealth-task)
+##### Task (ehealth-task)
 
 * Updated resource description
 
-## 2019.5.1 (2019-05-15)
+### 2019.5.1 (2019-05-15)
 
-### Code systems
+#### Code systems
 
 * Removed `http://ehealth.sundhed.dk/cs/careplan-status`
 
-### ValueSets
+#### ValueSets
 
 * Added new codes `250554003`, `445988008` to `http://ehealth.sundhed.dk/vs/ehealth-activitydefinition-code`.
 * Removed `http://ehealth.sundhed.dk/vs/careplan-status`
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### CarePlan (ehealth-careplan)
+##### CarePlan (ehealth-careplan)
 
 * Changed element `CarePlan.statusHistory.status` value set binding to `http://hl7.org/fhir/care-plan-status`
 
-#### PlanDefinition (ehealth-plandefinition)
+##### PlanDefinition (ehealth-plandefinition)
 
 * Changed element `topic` value set binding to `http://ehealth.sundhed.dk/vs/topic-type`
 
-## 2019.5 (2019-05-07)
+### 2019.5 (2019-05-07)
 
-### General changes
+#### General changes
 
 * Updated operation examples for most of the resources
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### ActivityDefinition (ehealth-activitydefinition)
+##### ActivityDefinition (ehealth-activitydefinition)
 
 * Changed element `code` to be mandatory
 * Added definition of `modifierRole`
 
-#### PlanDefinition (ehealth-plandefinition)
+##### PlanDefinition (ehealth-plandefinition)
 
 * Added definition of `modifierRole`
 * Added definition of `role`
 
-#### ProcedureRequest (ehealth-procedurerequest)
+##### ProcedureRequest (ehealth-procedurerequest)
 
 * Changed element `code` to require code from value set `http://ehealth.sundhed.dk/vs/activitydefinition-code`
 * Changed element `code.coding` removed value set binding
 
-## 2019.5 (2019-05-07)
+### 2019.5 (2019-05-07)
 
-### General changes
+#### General changes
 
 * Added operations examples for `ehealth-activitydefinition`, `ehealth-careplan`, `ehealth-careteam`, `ehealth-clinicalimpression`, `ehealth-communication`, `ehealth-message`, `ehealth-condition`, `ehealth-consent`, `ehealth-device`, `ehealth-devicemetric`, `ehealth-deviceUseStatement`, `ehealth-episodeofcare`, `ehealth-library`, `ehealth-media`, `ehealth-observation`, `ehealth-organization`, `ehealth-plandefinition`, `ehealth-practitioner`, `ehealth-practitionerRole`, `ehealth-procedurerequest`, `ehealth-provenance`, `ehealth-questionnaire` and `ehealth-questionnaireresponse`.
 * Added custom operations for transformations between `DK-HL7 QRD/eHealth QuestionnaireResponse`, `DK-HL7 APD/eHealth Appointment` and `DK-HL7 PHRM/eHealth Observation`.
@@ -2754,9 +2760,9 @@ Example operations updated.
 * Added capabilitystatements for `Measurement Service`, `Organization Service`, `Questionnaire Service` and `Terminology Service`
 * Updated capabilitystatement for `Patient Service`
 
-### Custom operations
+#### Custom operations
 
-#### System operations
+##### System operations
 
 * Added description of `-s-submit-measurement`
 * Added description of `-s-transformToObservation`
@@ -2771,13 +2777,13 @@ Example operations updated.
 * Deleted `fetch-external-practitioners`
 * Deleted `search-organization-and-practitioner-external`
 
-#### Instance operations
+##### Instance operations
 
 * Added description of `Library-i-evaluate`
 * Added description of `PlanDefinition-i-apply`
 * Changed return value of `Library-i-evaluate` to `Parameters`
 
-### Code systems
+#### Code systems
 
 * Added `http://www.example.com/medcom/document-class`
 * Added `http://snomed.info/sct`
@@ -2800,7 +2806,7 @@ Example operations updated.
 * Changed (renamed) `http://ehealth.sundhed.dk/cs/submission-sharing-policy` to `http://ehealth.sundhed.dk/cs/submission-sharing-policies`
 * Changed (renamed) `http://ehealth.sundhed.dk/cs/submission-sharing-policies` to `http://ehealth.sundhed.dk/cs/measurement-sharing-policies`
 
-### ValueSets
+#### ValueSets
 
 * Added `http://ehealth.sundhed.dk/vs/clinicalimpression-codes`
 * Added `http://ehealth.sundhed.dk/vs/device-use-reason`
@@ -2838,16 +2844,16 @@ Example operations updated.
 * Changed `http://ehealth.sundhed.dk/vs/usage-quality`
 * Changed (renamed) `http://ehealth.sundhed.dk/vs/submission-sharing-policies` to `http://ehealth.sundhed.dk/vs/measurement-sharing-policies`
 
-### Resource/profile changes
+#### Resource/profile changes
 
-#### ActivityDefinition (ehealth-activitydefinition)
+##### ActivityDefinition (ehealth-activitydefinition)
 
 * Added extension `modifierRole` as a replacement for elements `author` and `owner`
 * Changed extension element `minimumQuality` to be of type `ehealth-quality`
 * Deleted element `author`
 * Deleted element `owner`
 
-#### CarePlan (ehealth-careplan)
+##### CarePlan (ehealth-careplan)
 
 * Added extension `responsibilitySummary`
 * Changed referenced resources to use aggregation type "referenced"
@@ -2855,121 +2861,121 @@ Example operations updated.
 * Deleted extension `monitoringResponsible`
 * Deleted extension `monitoringResponsibleHistory`
 
-#### CareTeam (ehealth-careteam)
+##### CareTeam (ehealth-careteam)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed element `documentation`
 
-#### ClinicalImpression (ehealth-clinicalimpression)
+##### ClinicalImpression (ehealth-clinicalimpression)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed resource description
 * Changed element `ClinicalImpression.action` to support `ehealth-appointment`
 * Changed element `ClinicalImpression.code` value set binding to `http://ehealth.sundhed.dk/vs/clinicalimpression-codes`
 
-#### Condition (ehealth-condition)
+##### Condition (ehealth-condition)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed element `Condition.note.author[x]` to support `ehealth-relatedperson`
 
-#### Consent (ehealth-consent)
+##### Consent (ehealth-consent)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed element `category` value set binding to `http://ehealth.sundhed.dk/vs/consent-category`
 
-#### Communication (ehealth-correspondance)
+##### Communication (ehealth-correspondance)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed element `category` to require code from value set `http://hl7.org/fhir/ValueSet/communication-category`
 
-#### Communication (ehealth-message)
+##### Communication (ehealth-message)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed element `medium` is now optional (not always relevant)
 
-#### Composition (ehealth-composition)
+##### Composition (ehealth-composition)
 
 * Added resource and relevant ValueSets
 
-#### Device (ehealth-device)
+##### Device (ehealth-device)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### DeviceMetric (ehealth-devicemetric)
+##### DeviceMetric (ehealth-devicemetric)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### DeviceUseStatement (ehealth-deviceusestatement)
+##### DeviceUseStatement (ehealth-deviceusestatement)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed indication to require code from value set `http://ehealth.sundhed.dk/vs/device-use-reason`
 
-#### DocumentReference (ehealth-documentreference)
+##### DocumentReference (ehealth-documentreference)
 
 * Added resource and relevant ValueSets
 
-#### EpisodeOfCare (ehealth-episodeofcare)
+##### EpisodeOfCare (ehealth-episodeofcare)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### GuidanceResponse (ehealth-guidanceresponse)
+##### GuidanceResponse (ehealth-guidanceresponse)
 
 * Added the profile as it is used as return parameter in `library$evaluate` operation
 
-#### Library (ehealth-library)
+##### Library (ehealth-library)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed (renamed) element `parameterbinding.name` to `boundParameterName`
 
-#### Media (ehealth-media)
+##### Media (ehealth-media)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed the type of extension element `qualityType` and `qualityCode` to CodeableConcept
 * Changed the type of extension element `ehealth-sharingPolicy` to CodeableConcept
 * Removed `ehealth-careplan` from `Media.basedOn` element
 
-#### Observation (ehealth-observation)
+##### Observation (ehealth-observation)
 
 * Added element `specimen` referencing FHIR Specimen
 * Changed referenced resources to use aggregation type "referenced"
 * Changed the type of extension element `qualityType` and `qualityCode` to CodeableConcept
 * Changed the type of extension element `ehealth-sharingPolicy` to CodeableConcept
 
-#### Organization (ehealth-organization)
+##### Organization (ehealth-organization)
 
 * Added extensions for `system` and `value` to be used inside `organization.contact.telecom`
 * Changed referenced resources to use aggregation type "referenced"
 * Changed element `contact.telecom.extension.system` to be mandatory
 
-#### PlanDefinition (ehealth-plandefinition)
+##### PlanDefinition (ehealth-plandefinition)
 
 * Added extension `modifierRole` as a replacement for elements `author` and `owner`
 * Deleted element `author`
 * Deleted element `owner`
 
-#### Practitioner (ehealth-practitioner)
+##### Practitioner (ehealth-practitioner)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### PractitionerRole (ehealth-practitionerrole)
+##### PractitionerRole (ehealth-practitionerrole)
 
 * Changed referenced resources to use aggregation type "referenced"
 
-#### ProcedureRequest (ehealth-procedurerequest)
+##### ProcedureRequest (ehealth-procedurerequest)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Deleted extension `responsible`
 * Deleted extension `responsibleHistory`
 
-#### Provenance (ehealth-detached-provenance)
+##### Provenance (ehealth-detached-provenance)
 
 * Added as an unchanged copy of the existing `ehealth-provenance` to allow `provenance` to exist on multiple HAPI FHIR instances
 
-#### Provenance (ehealth-provenance)
+##### Provenance (ehealth-provenance)
 
 * Changed referenced resources to use aggregation type "referenced".
 
-#### Questionnaire (ehealth-questionnaire)
+##### Questionnaire (ehealth-questionnaire)
 
 * Added extension `modifierRole` as a replacement for elements `author` and `custodian`
 * Added element `type` as replacement of element `code`
@@ -2982,25 +2988,25 @@ Example operations updated.
 * Deleted element `author`
 * Deleted element `custodian`
 
-#### QuestionnaireResponse (ehealth-questionnaireresponse)
+##### QuestionnaireResponse (ehealth-questionnaireresponse)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed the type of extension element `qualityType` and `qualityCode` to CodeableConcept
 * Changed element `context` to be mandatory
 * Changed element `subject` to be mandatory
 
-#### RelatedPerson (ehealth-relatedperson)
+##### RelatedPerson (ehealth-relatedperson)
 
 * Added resource definition
 * Changed element `relationship` value set should not be a ResourceReference
 * Changed (renamed) `related-person` to `relatedperson`
 * Added description for contactNote
 
-#### Task (ehealth-task)
+##### Task (ehealth-task)
 
 * Changed referenced resources to use aggregation type "referenced"
 * Changed `ehealth-task-category` to CodeableConcept type
 * Added extension `responsible`
 
-## v1.0.0 - 2019-03-06
+### v1.0.0 - 2019-03-06
 

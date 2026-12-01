@@ -1,4 +1,4 @@
-# Action Type - eHealth Infrastructure v11.0.5
+# Action Type - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/cs/action-type | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/cs/action-type | *Version*:11.0.6 |
 | Active as of 2021-10-22 | *Computable Name*:ActionType |
 
  
@@ -31,7 +31,7 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "ehealth-action-type",
   "url" : "http://ehealth.sundhed.dk/cs/action-type",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "ActionType",
   "title" : "Action Type",
   "status" : "active",

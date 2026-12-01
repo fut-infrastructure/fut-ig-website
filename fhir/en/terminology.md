@@ -1,11 +1,11 @@
-# Terminology - eHealth Infrastructure v11.0.5
+# Terminology - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Terminology**
 
 ## Terminology
 
-## ValueSets
+### ValueSets
 
 * [Message Type ValueSet](ValueSet-MessageType.md)
 * [eHealth CareCommunication Categories](ValueSet-ehealth-carecommunication-category.md)
@@ -164,7 +164,7 @@
 * [Audit Restriction Levels](ValueSet-ehealth-audit-restriction-levels.md)
 * [Media Usage Mode](ValueSet-ehealth-media-usage-mode.md)
 
-## CodeSystems
+### CodeSystems
 
 * [Message Type CodeSystem](CodeSystem-MessageTypeCS.md)
 * [eHealth CareCommunication Category codes](CodeSystem-ehealth-carecommunication-category.md)
@@ -326,7 +326,7 @@
 * [MedCom Measurement CodeSystem](CodeSystem-urn-oid-1.2.208.184.100.8.md)
 * [DK IHE ClassCode CS](CodeSystem-urn-oid-1.2.208.184.100.9.md)
 
-## ConceptMaps
+### ConceptMaps
 
 * [eHealth to MedCom CareCommunication Priority Map](ConceptMap-ehealth-to-medcom-carecommunication-priority.md)
 * [eHealth to MedCom CareCommunication Category Map](ConceptMap-ehealth-to-medcom-carecommunication-category.md)
@@ -341,7 +341,7 @@
 * [OIO BPP competences to eHealth Practitioner competences role mapping](ConceptMap-oio-bpp-competences-to-practitioner-competences.md)
 * [OIO BPP roles to eHealth CareTeam participant role mapping](ConceptMap-oio-bpp-roles-to-careteam-participant-roles.md)
 
-## NamingSystems
+### NamingSystems
 
 * [Danish civil registration system - CPR](NamingSystem-cpr.md)
 * [Ydernummer](NamingSystem-ydernummer.md)

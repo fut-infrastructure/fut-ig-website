@@ -1,4 +1,4 @@
-# UCUM printSymbol supplement - eHealth Infrastructure v11.0.5
+# UCUM printSymbol supplement - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/ehealth-ucum-printsymbol-supplement | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/ehealth-ucum-printsymbol-supplement | *Version*:11.0.6 |
 | Active as of 2019-02-13 | *Computable Name*:UCUMPrintSymbolSupplement |
 
  
@@ -37,7 +37,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "resourceType" : "ValueSet",
   "id" : "ehealth-ucum-printsymbol-supplement",
   "url" : "http://ehealth.sundhed.dk/vs/ehealth-ucum-printsymbol-supplement",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "UCUMPrintSymbolSupplement",
   "title" : "UCUM printSymbol supplement",
   "status" : "active",

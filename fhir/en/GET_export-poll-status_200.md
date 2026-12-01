@@ -1,4 +1,4 @@
-# GET Export Poll Status 200 - eHealth Infrastructure v11.0.5
+# GET Export Poll Status 200 - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **GET Export Poll Status 200**

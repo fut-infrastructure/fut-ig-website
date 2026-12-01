@@ -1,11 +1,11 @@
-# Trifork Error Messages - eHealth Infrastructure v11.0.5
+# Trifork Error Messages - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Trifork Error Messages**
 
 ## Trifork Error Messages
 
-#### ehealth-message
+### ehealth-message
 
 * `COMMUNICATION_EXACTLY_ONE_RECIPIENT_OR_CARE_TEAM_RECIPIENT_MUST_BE_SUPPLIED`: Exactly one recipient or CareTeam recipient must be supplied
 * `COMMUNICATION_EXACTLY_ONE_SENDER_OR_CARE_TEAM_SENDER_MUST_BE_SUPPLIED`: Exactly one sender or CareTeam sender must be supplied
@@ -23,14 +23,14 @@
 * `COMMUNICATION_WITH_STATUS_INPROGRESS_OR_STOPPED_CANNOT_BE_UPDATED_BY_CLIENT`: Communication with status 'INPROGRESS' or 'STOPPED' cannot be updated by the client
 * `COMMUNICATION_NEMSMS_WITH_STATUS_COMPLETED_CANNOT_BE_UPDATED_BY_CLIENT`: Communication with medium 'nemsms' and status 'COMPLETED' cannot be updated by the client
 
-#### ehealth-appointment, ehealth-group-appointment, ehealth-videoappointment and ehealth-group-videoappointment
+### ehealth-appointment, ehealth-group-appointment, ehealth-videoappointment and ehealth-group-videoappointment
 
 * `APPOINTMENT_NOT_ALLOWED_TO_UPDATE_STATUS_ONCE_THE_APPOINTMENT_HAS_ENTERED_CANCELLED_OR_ENTEREDINERROR`: Status change not allowed
 * `APPOINTMENT_NOT_ALLOWED_TO_CHANGE_SYSTEM_IDENTIFIER`: Manipulation of system identifiers not allowed
 * `APPOINTMENT_NOT_ALLOWED_TO_CHANGE_CREATOR`: Manipulation of creator identifier not allowed
 * `APPOINTMENT_NOT_ALLOWED_TO_CHANGE_VDX_IDENTIFIER`: Manipulation of VDX identifiers not allowed
 
-#### ehealth-patient, ehealth-relatedperson, ehealth-skrs-patient and Person
+### ehealth-patient, ehealth-relatedperson, ehealth-skrs-patient and Person
 
 * `PATIENT_OFFICIAL_NAME_CHANGE_NOT_ALLOWED`: Official name change not allowed
 * `PATIENT_CPR_CHANGE_IS_NOT_ALLOWED`: CPR change is not allowed

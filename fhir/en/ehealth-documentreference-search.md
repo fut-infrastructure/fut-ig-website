@@ -1,11 +1,11 @@
-# Ehealth Documentreference Search - eHealth Infrastructure v11.0.5
+# Ehealth Documentreference Search - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Ehealth Documentreference Search**
 
 ## Ehealth Documentreference Search
 
-## search
+### search
 
 OPERATION: DocumentReference search
 
@@ -13,7 +13,7 @@ This operation returns DocumentReference resources that match given input search
 
 The operation implements the Document Responder actor of the ITI-67 Find Document References transaction of Integrating the Healthcare Enterprise (IHE) Mobile access to Health Documents (MHD) with XDS on FHIR option. The ITI-67 is described in [IHE ITI Supplement MHD](https://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_MHD.pdf).
 
-## Input
+### Input
 
 The name and definition of search parameters given below are elaborated in the Find Document References ITI-67 specification section [3.67.4.1.2.1 Query Search Parameters](https://profiles.ihe.net/ITI/MHD/ITI-67.html#23674121-query-search-parameters).
 
@@ -22,7 +22,7 @@ In addition, there are two parameters related to the ability to perform break-th
 * `consentOverride` signifies, when set to true, that the search (query) for document metadata shall be performed with override of any withholding of information in accordance with patient's consents possibly performed by the national document sharing service.
 * `reason` is the user's rationale for choosing to override consents and it is mandatory when parameter `consentOverride` is set to true. The value is logged in the eHealth Infrastructure.
 
-## Output
+### Output
 
 When available to the requesting user, DocumentReference resources corresponding to found XDS document metadata are returned. Also returned in the Bundle is an OperationOutcome capturing any errors and warnings possibly returned with the document sharing response, whether those reflect a Success or PartialSuccess.
 

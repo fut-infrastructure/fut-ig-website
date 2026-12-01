@@ -1,4 +1,4 @@
-# ehealth-consent - eHealth Infrastructure v11.0.5
+# ehealth-consent - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-consent | *Version*:11.0.5 |
-| Active as of 2026-11-16 | *Computable Name*:ehealth-consent |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-consent | *Version*:11.0.6 |
+| Active as of 2026-12-01 | *Computable Name*:ehealth-consent |
 
 # Introduction
 
@@ -114,6 +114,8 @@ A related person (Danish: pårørende) can be assigned as performer of activitie
 1. The**Patient's consent**to the related person contributing measurement data to the Patient's EpisodeOfCare. Category**RPCTEOC**.
 
 The information is carried by the category codes. No `Consent.policy` and no `Consent.provision.action` codes are defined for these consents; both elements are optional and are left empty.
+
+These two consents concern a related person assigned as performer of activities, referenced from `ServiceRequest.performer`. They are unrelated to the reserved relationship codes `POWATT` (power of attorney holder) and `PARAUTH` (holder of parental authority), described under [Relationship](StructureDefinition-ehealth-relatedperson.md#relationship) on ehealth-relatedperson: access obtained through a power of attorney or through parental authority rests on a different basis and is not expressed as a `PORPI` or `RPCTEOC` Consent.
 
 A **PORPI** consent is expressed with the following elements:
 
@@ -226,10 +228,10 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-consent.c
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-consent",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-consent",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "ehealth-consent",
   "status" : "active",
-  "date" : "2026-11-16T14:56:31+00:00",
+  "date" : "2026-12-01T08:48:26+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

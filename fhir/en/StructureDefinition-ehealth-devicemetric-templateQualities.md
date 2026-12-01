@@ -1,4 +1,4 @@
-# Template qualities - eHealth Infrastructure v11.0.5
+# Template qualities - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-devicemetric-templateQualities | *Version*:11.0.5 |
-| Active as of 2026-11-16 | *Computable Name*:ehealth-devicemetric-templateQualities |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-devicemetric-templateQualities | *Version*:11.0.6 |
+| Active as of 2026-12-01 | *Computable Name*:ehealth-devicemetric-templateQualities |
 
 Device quality default settings for an initial, a degraded, and an overridden device quality.
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-devicemet
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-devicemetric-templateQualities",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-devicemetric-templateQualities",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "ehealth-devicemetric-templateQualities",
   "title" : "Template qualities",
   "status" : "active",
-  "date" : "2026-11-16T14:56:31+00:00",
+  "date" : "2026-12-01T08:48:26+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

@@ -1,4 +1,4 @@
-# Event Messages - eHealth Infrastructure v11.0.5
+# Event Messages - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Event Messages**

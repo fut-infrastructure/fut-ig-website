@@ -1,4 +1,4 @@
-# Practitioner Competences - eHealth Infrastructure v11.0.5
+# Practitioner Competences - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/practitioner-competences | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/practitioner-competences | *Version*:11.0.6 |
 | Active as of 2019-02-08 | *Computable Name*:PractitionerCompetences |
 
  
@@ -37,7 +37,7 @@ Practitioner Competences
   "resourceType" : "ValueSet",
   "id" : "ehealth-practitioner-competences",
   "url" : "http://ehealth.sundhed.dk/vs/practitioner-competences",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "PractitionerCompetences",
   "title" : "Practitioner Competences",
   "status" : "active",

@@ -1,4 +1,4 @@
-# Aggregation Mode Types - eHealth Infrastructure v11.0.5
+# Aggregation Mode Types - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/aggregation-mode-types | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/aggregation-mode-types | *Version*:11.0.6 |
 | Active as of 2026-06-18 | *Computable Name*:AggregationModeTypes |
 
  
@@ -37,7 +37,7 @@ Aggregation Mode
   "resourceType" : "ValueSet",
   "id" : "aggregation-mode-types",
   "url" : "http://ehealth.sundhed.dk/vs/aggregation-mode-types",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "AggregationModeTypes",
   "title" : "Aggregation Mode Types",
   "status" : "active",

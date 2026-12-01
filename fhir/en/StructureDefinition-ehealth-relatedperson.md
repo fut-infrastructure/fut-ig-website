@@ -1,4 +1,4 @@
-# ehealth-relatedperson - eHealth Infrastructure v11.0.5
+# ehealth-relatedperson - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-relatedperson | *Version*:11.0.5 |
-| Active as of 2026-11-16 | *Computable Name*:ehealth-relatedperson |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-relatedperson | *Version*:11.0.6 |
+| Active as of 2026-12-01 | *Computable Name*:ehealth-relatedperson |
 
 # Introduction
 
@@ -46,6 +46,10 @@ Client systems specify the relationship or relationships a related person has to
 
 The codes `POWATT` (power of attorney holder) and `PARAUTH` (holder of parental authority) are reserved for related persons that the infrastructure creates and maintains automatically. They cannot be set on a manually created RelatedPerson and are rejected by the create operation.
 
+Such a RelatedPerson comes into existence as part of the citizen's authentication as a power of attorney holder or as a holder of parental authority — there is no client system or operation that creates one. For a power of attorney, the privileges granted are carried as additional `relationship` codings from [poa-privilege](CodeSystem-ehealth-poa-privilege.md); those codes are issued externally and are not enumerated in this guide. See [relatedperson01](RelatedPerson-relatedperson01.md) for an example.
+
+These relationship codes concern how a related person is authenticated and what they may access. They are unrelated to the consent categories `PORPI` and `RPCTEOC`, which concern a related person assigned as performer of activities — see [Consents for related persons performing activities](StructureDefinition-ehealth-consent.md#consents-for-related-persons-performing-activities) on ehealth-consent.
+
 **Usages:**
 
 * Refer to this Profile: [ehealth-access-provenance](StructureDefinition-ehealth-access-provenance.md), [ehealth-appointment](StructureDefinition-ehealth-appointment.md), [ehealth-careplan](StructureDefinition-ehealth-careplan.md), [ehealth-careteam](StructureDefinition-ehealth-careteam.md)... Show 22 more, [assessor-other](StructureDefinition-ehealth-clinicalimpression-assessor-other.md), [ehealth-clinicalimpression](StructureDefinition-ehealth-clinicalimpression.md), [ehealth-communication](StructureDefinition-ehealth-communication.md), [ehealth-composition](StructureDefinition-ehealth-composition.md), [ehealth-condition](StructureDefinition-ehealth-condition.md), [Suppliers](StructureDefinition-ehealth-device-suppliers.md), [ehealth-device](StructureDefinition-ehealth-device.md), [ehealth-deviceusestatement](StructureDefinition-ehealth-deviceusestatement.md), [ehealth-documentreference](StructureDefinition-ehealth-documentreference.md), [ehealth-goal](StructureDefinition-ehealth-goal.md), [ehealth-group-appointment](StructureDefinition-ehealth-group-appointment.md), [ehealth-group-videoappointment](StructureDefinition-ehealth-group-videoappointment.md), [ehealth-media](StructureDefinition-ehealth-media.md), [ehealth-message](StructureDefinition-ehealth-message.md), [ehealth-observation](StructureDefinition-ehealth-observation.md), [ehealth-provenance](StructureDefinition-ehealth-provenance.md), [ehealth-questionnaireresponse](StructureDefinition-ehealth-questionnaireresponse.md), [ehealth-servicerequest](StructureDefinition-ehealth-servicerequest.md), [Task responsible](StructureDefinition-ehealth-task-responsible.md), [ehealth-task](StructureDefinition-ehealth-task.md), [ehealth-transformation-documentreference](StructureDefinition-ehealth-transformation-documentreference.md) and [ehealth-videoappointment](StructureDefinition-ehealth-videoappointment.md)
@@ -71,10 +75,10 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-relatedpe
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-relatedperson",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-relatedperson",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "ehealth-relatedperson",
   "status" : "active",
-  "date" : "2026-11-16T14:56:31+00:00",
+  "date" : "2026-12-01T08:48:26+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

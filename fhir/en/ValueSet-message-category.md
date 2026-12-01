@@ -1,4 +1,4 @@
-# MessageCategory - eHealth Infrastructure v11.0.5
+# MessageCategory - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/message-category | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/message-category | *Version*:11.0.6 |
 | Active as of 2019-02-08 | *Computable Name*:MessageCategory |
 
  
@@ -38,7 +38,7 @@ The set of possible message types
   "resourceType" : "ValueSet",
   "id" : "message-category",
   "url" : "http://ehealth.sundhed.dk/vs/message-category",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "MessageCategory",
   "status" : "active",
   "experimental" : true,

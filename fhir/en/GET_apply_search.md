@@ -1,4 +1,4 @@
-# GET Apply Search - eHealth Infrastructure v11.0.5
+# GET Apply Search - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **GET Apply Search**

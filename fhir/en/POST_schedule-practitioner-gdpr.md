@@ -1,4 +1,4 @@
-# POST Schedule Practitioner Gdpr - eHealth Infrastructure v11.0.5
+# POST Schedule Practitioner Gdpr - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **POST Schedule Practitioner Gdpr**

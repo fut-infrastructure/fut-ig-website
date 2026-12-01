@@ -1,4 +1,4 @@
-# Example Operations - eHealth Infrastructure v11.0.5
+# Example Operations - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Example Operations**

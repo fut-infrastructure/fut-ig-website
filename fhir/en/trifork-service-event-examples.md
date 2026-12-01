@@ -1,11 +1,11 @@
-# Trifork Service Event Examples - eHealth Infrastructure v11.0.5
+# Trifork Service Event Examples - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **Trifork Service Event Examples**
 
 ## Trifork Service Event Examples
 
-#### Appointment created example
+### Appointment created example
 
 ```
 Message body:
@@ -29,7 +29,7 @@ eventType = created
 
 ```
 
-#### Communication created example
+### Communication created example
 
 ```
 Message body:
@@ -53,7 +53,7 @@ eventType = created
 
 ```
 
-#### RelatedPerson created example
+### RelatedPerson created example
 
 ```
 Message body:
@@ -77,7 +77,7 @@ eventType = created
 
 ```
 
-#### Patient created example
+### Patient created example
 
 ```
 Message body:
@@ -101,7 +101,7 @@ eventType = created
 
 ```
 
-#### VideoAppointment created example
+### VideoAppointment created example
 
 ```
 Message body:

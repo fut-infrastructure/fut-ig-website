@@ -1,4 +1,4 @@
-# POST Schedule Ssl Orders - eHealth Infrastructure v11.0.5
+# POST Schedule Ssl Orders - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **POST Schedule Ssl Orders**

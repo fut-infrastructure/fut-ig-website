@@ -1,4 +1,4 @@
-# POST Plan Definition Export - eHealth Infrastructure v11.0.5
+# POST Plan Definition Export - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * **POST Plan Definition Export**

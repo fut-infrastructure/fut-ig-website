@@ -1,4 +1,4 @@
-# QuestionnaireRecommendation - eHealth Infrastructure v11.0.5
+# QuestionnaireRecommendation - eHealth Infrastructure v11.0.6
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/questionnaire-recommendation | *Version*:11.0.5 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/questionnaire-recommendation | *Version*:11.0.6 |
 | Active as of 2019-02-08 | *Computable Name*:QuestionnaireRecommendation |
 
  
@@ -37,7 +37,7 @@ Value set of questionnaire recommendation codes.
   "resourceType" : "ValueSet",
   "id" : "ehealth-questionnaire-recommendation",
   "url" : "http://ehealth.sundhed.dk/vs/questionnaire-recommendation",
-  "version" : "11.0.5",
+  "version" : "11.0.6",
   "name" : "QuestionnaireRecommendation",
   "title" : "QuestionnaireRecommendation",
   "status" : "active",
