@@ -1,4 +1,4 @@
-# PUT Communication - eHealth Infrastructure v11.0.6
+# PUT Communication - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **PUT Communication**

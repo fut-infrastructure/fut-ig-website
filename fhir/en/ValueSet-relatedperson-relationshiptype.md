@@ -1,4 +1,4 @@
-# RelationshipTypes - eHealth Infrastructure v11.0.6
+# RelationshipTypes - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype | *Version*:11.0.7 |
 | Active as of 2019-02-02 | *Computable Name*:RelationshipTypes |
 
  
@@ -37,7 +37,7 @@ A set of codes that can be used to indicate the relationship between a Patient a
   "resourceType" : "ValueSet",
   "id" : "relatedperson-relationshiptype",
   "url" : "http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "RelationshipTypes",
   "status" : "active",
   "experimental" : true,
@@ -66,40 +66,64 @@ A set of codes that can be used to indicate the relationship between a Patient a
         "code" : "FAMMEMB"
       },
       {
+        "code" : "CHILD"
+      },
+      {
+        "code" : "DAUC"
+      },
+      {
+        "code" : "SONC"
+      },
+      {
+        "code" : "GRNDCHILD"
+      },
+      {
+        "code" : "CHLDINLAW"
+      },
+      {
+        "code" : "PRN"
+      },
+      {
+        "code" : "FTH"
+      },
+      {
+        "code" : "MTH"
+      },
+      {
         "code" : "SIB"
       },
       {
         "code" : "DOMPART"
       },
       {
-        "code" : "ROOM"
+        "code" : "SPS"
       },
       {
-        "code" : "U"
+        "code" : "FRND"
       },
       {
         "code" : "NBOR"
       },
       {
-        "code" : "CHLDINLAW"
+        "code" : "ROOM"
       },
       {
-        "code" : "GRNDCHILD"
+        "code" : "GUARD"
       },
       {
-        "code" : "PRN"
-      },
-      {
-        "code" : "O"
-      },
-      {
-        "code" : "CHILD"
-      },
-      {
-        "code" : "SPS"
+        "code" : "NOK"
       },
       {
         "code" : "POWATT"
+      },
+      {
+        "code" : "ECON"
+      },
+      {
+        "code" : "U"
+      },
+      {
+        "code" : "O"
       }]
     },
     {

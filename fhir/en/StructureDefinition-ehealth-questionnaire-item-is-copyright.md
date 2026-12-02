@@ -1,4 +1,4 @@
-# Copyright item indicator - eHealth Infrastructure v11.0.6
+# Copyright item indicator - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-questionnaire-item-is-copyright | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:ehealth-questionnaire-item-is-copyright |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-questionnaire-item-is-copyright | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:ehealth-questionnaire-item-is-copyright |
 
 Indicates that the item is part of a copyright structure (CDA Document sharing - QFDD/QRD)
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-questionn
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-questionnaire-item-is-copyright",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-questionnaire-item-is-copyright",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "ehealth-questionnaire-item-is-copyright",
   "title" : "Copyright item indicator",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

@@ -1,4 +1,4 @@
-# POST Episode Of Care Update Care Teams - eHealth Infrastructure v11.0.6
+# POST Episode Of Care Update Care Teams - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **POST Episode Of Care Update Care Teams**

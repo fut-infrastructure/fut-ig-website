@@ -1,4 +1,4 @@
-# Home - eHealth Infrastructure v11.0.6
+# Home - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **Home**
@@ -7,8 +7,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/ImplementationGuide/dk.ehealth.sundhed.fhir.ig.core | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:eHealth Infrastructure |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/ImplementationGuide/dk.ehealth.sundhed.fhir.ig.core | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:eHealth Infrastructure |
 
 ### Introduction
 

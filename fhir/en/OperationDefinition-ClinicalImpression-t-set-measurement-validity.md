@@ -1,4 +1,4 @@
-# Invalidate / Retract Invalidation of a Measurement - eHealth Infrastructure v11.0.6
+# Invalidate / Retract Invalidation of a Measurement - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/ClinicalImpression-t-set-measurement-validity | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:set-measurement-validity |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/ClinicalImpression-t-set-measurement-validity | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:set-measurement-validity |
 
  
 This operation is used to invalidate or retract an invalidation of a Measurement. 
@@ -46,12 +46,12 @@ The input parameter is a ClinicalImpression resource with the following values:
   "resourceType" : "OperationDefinition",
   "id" : "ClinicalImpression-t-set-measurement-validity",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/ClinicalImpression-t-set-measurement-validity",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "set-measurement-validity",
   "title" : "Invalidate / Retract Invalidation of a Measurement",
   "status" : "active",
   "kind" : "operation",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

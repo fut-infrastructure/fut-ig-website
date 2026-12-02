@@ -1,4 +1,4 @@
-# POST Schedule Patient Total - eHealth Infrastructure v11.0.6
+# POST Schedule Patient Total - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **POST Schedule Patient Total**

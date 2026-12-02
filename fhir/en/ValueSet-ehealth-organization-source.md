@@ -1,4 +1,4 @@
-# Organization Source - eHealth Infrastructure v11.0.6
+# Organization Source - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/organization-source | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/organization-source | *Version*:11.0.7 |
 | Active as of 2019-06-11 | *Computable Name*:OrganizationSource |
 
  
@@ -37,7 +37,7 @@ Value set used for indicating the organization source
   "resourceType" : "ValueSet",
   "id" : "ehealth-organization-source",
   "url" : "http://ehealth.sundhed.dk/vs/organization-source",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "OrganizationSource",
   "title" : "Organization Source",
   "status" : "active",

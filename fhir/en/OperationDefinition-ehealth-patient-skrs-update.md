@@ -1,4 +1,4 @@
-# Update Patient from KRS - eHealth Infrastructure v11.0.6
+# Update Patient from KRS - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/ehealth-patient-skrs-update | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/ehealth-patient-skrs-update | *Version*:11.0.7 |
 | Active as of 2019-02-02 | *Computable Name*:Update Patient from KRS |
 
  
@@ -23,7 +23,7 @@ This operation is used when batch updates on patient information is available fr
   "resourceType" : "OperationDefinition",
   "id" : "ehealth-patient-skrs-update",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/ehealth-patient-skrs-update",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "Update Patient from KRS",
   "status" : "active",
   "kind" : "operation",

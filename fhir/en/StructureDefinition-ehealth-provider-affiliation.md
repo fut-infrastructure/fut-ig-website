@@ -1,4 +1,4 @@
-# Ehealth provider affiliation - eHealth Infrastructure v11.0.6
+# Ehealth provider affiliation - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-provider-affiliation | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:ehealth-provider-affiliation |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-provider-affiliation | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:ehealth-provider-affiliation |
 
 The Practitioner's association with a provider identifier (Danish: Ydernummer).
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-provider-
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-provider-affiliation",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-provider-affiliation",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "ehealth-provider-affiliation",
   "title" : "Ehealth provider affiliation",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

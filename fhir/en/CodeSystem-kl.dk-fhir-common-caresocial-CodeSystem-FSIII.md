@@ -1,4 +1,4 @@
-# FSIII - eHealth Infrastructure v11.0.6
+# FSIII - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://kl.dk/fhir/common/caresocial/CodeSystem/FSIII | *Version*:11.0.6 |
+| *Official URL*:http://kl.dk/fhir/common/caresocial/CodeSystem/FSIII | *Version*:11.0.7 |
 | Active as of 2022-01-10 | *Computable Name*:FSIII |
 | *Other Identifiers:*urn:oid#urn:oid:1.2.208.176.2.21 | |
 
@@ -37,7 +37,7 @@ This Code system is referenced in the definition of the following value sets:
     "system" : "urn:oid",
     "value" : "urn:oid:1.2.208.176.2.21"
   }],
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "FSIII",
   "title" : "FSIII",
   "status" : "active",

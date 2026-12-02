@@ -1,4 +1,4 @@
-# Changelog - eHealth Infrastructure v11.0.6
+# Changelog - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **Changelog**
@@ -6,6 +6,19 @@
 ## Changelog
 
 This is the log of changes made to the eHealth Implementation Guide.
+
+### 11.0.7 (2026-12-02)
+
+#### ValueSets
+
+* Added `DAUC` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+* Added `ECON` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+* Added `FRND` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+* Added `FTH` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+* Added `GUARD` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+* Added `MTH` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+* Added `NOK` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+* Added `SONC` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
 
 ### 11.0.6 (2026-11-27)
 

@@ -1,4 +1,4 @@
-# ehealth-transformation-documentreference - eHealth Infrastructure v11.0.6
+# ehealth-transformation-documentreference - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-transformation-documentreference | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:ehealth-transformation-documentreference |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-transformation-documentreference | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:ehealth-transformation-documentreference |
 
 # Introduction
 
@@ -67,10 +67,10 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-transform
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-transformation-documentreference",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-transformation-documentreference",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "ehealth-transformation-documentreference",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

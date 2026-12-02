@@ -1,4 +1,4 @@
-# Registration token - eHealth Infrastructure v11.0.6
+# Registration token - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-device-registrationToken | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:ehealth-device-registrationToken |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-device-registrationToken | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:ehealth-device-registrationToken |
 
 Registration token from a push notification service (e.g. FCM/APNs) for the patient's mobile device. Used by telemedicine solutions when sending push notifications.
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-device-re
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-device-registrationToken",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-device-registrationToken",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "ehealth-device-registrationToken",
   "title" : "Registration token",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

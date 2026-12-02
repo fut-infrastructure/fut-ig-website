@@ -1,4 +1,4 @@
-# careTeamRecipient - eHealth Infrastructure v11.0.6
+# careTeamRecipient - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/SearchParameter/Communication/careTeamRecipient | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/SearchParameter/Communication/careTeamRecipient | *Version*:11.0.7 |
 | Active as of 2021-05-06 | *Computable Name*:careTeamRecipient |
 
  
@@ -23,7 +23,7 @@ Search parameter for finding communication based on CareTeam recipient
   "resourceType" : "SearchParameter",
   "id" : "ehealth-communication-search-careTeamRecipient",
   "url" : "http://ehealth.sundhed.dk/fhir/SearchParameter/Communication/careTeamRecipient",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "careTeamRecipient",
   "status" : "active",
   "date" : "2021-05-06T08:31:20+00:00",

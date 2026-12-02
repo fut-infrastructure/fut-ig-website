@@ -1,4 +1,4 @@
-# Material Registration Participant Function - eHealth Infrastructure v11.0.6
+# Material Registration Participant Function - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/material-registration-participant-function | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/material-registration-participant-function | *Version*:11.0.7 |
 | Active as of 2025-07-07 | *Computable Name*:MaterialRegistrationParticipantFunction |
 
  
@@ -37,7 +37,7 @@ The function of the participant in material registration (author / editor).
   "resourceType" : "ValueSet",
   "id" : "material-registration-participant-function",
   "url" : "http://ehealth.sundhed.dk/vs/material-registration-participant-function",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "MaterialRegistrationParticipantFunction",
   "title" : "Material Registration Participant Function",
   "status" : "active",

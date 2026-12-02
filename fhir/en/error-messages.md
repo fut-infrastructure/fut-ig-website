@@ -1,4 +1,4 @@
-# Error Messages - eHealth Infrastructure v11.0.6
+# Error Messages - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **Error Messages**

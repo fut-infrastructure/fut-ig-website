@@ -1,4 +1,4 @@
-# triggerEnablementCode - eHealth Infrastructure v11.0.6
+# triggerEnablementCode - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-trigger-enablement-code | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:ehealth-trigger-enablement-code |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-trigger-enablement-code | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:ehealth-trigger-enablement-code |
 
 Controls whether this ServiceRequest will react to trigger conditions expressed in other activities of the plan.
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-trigger-e
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-trigger-enablement-code",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-trigger-enablement-code",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "ehealth-trigger-enablement-code",
   "title" : "triggerEnablementCode",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

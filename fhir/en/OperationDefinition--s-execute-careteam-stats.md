@@ -1,4 +1,4 @@
-# Execute careteam stats - eHealth Infrastructure v11.0.6
+# Execute careteam stats - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-execute-careteam-stats | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:execute-careteam-stats |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-execute-careteam-stats | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:execute-careteam-stats |
 
  
 
@@ -33,12 +33,12 @@ This report contains counts of resources associated with CareTeams:
   "resourceType" : "OperationDefinition",
   "id" : "-s-execute-careteam-stats",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-execute-careteam-stats",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "execute-careteam-stats",
   "title" : "Execute careteam stats",
   "status" : "active",
   "kind" : "operation",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

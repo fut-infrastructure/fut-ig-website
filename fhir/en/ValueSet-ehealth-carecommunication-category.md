@@ -1,4 +1,4 @@
-# eHealth CareCommunication Categories - eHealth Infrastructure v11.0.6
+# eHealth CareCommunication Categories - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/ehealth-carecommunication-category | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:EhealthCareCommunicationCategoryVS |
+| *Official URL*:http://ehealth.sundhed.dk/vs/ehealth-carecommunication-category | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:EhealthCareCommunicationCategoryVS |
 
  
 Categories used for CareCommunciation messages. 
@@ -37,11 +37,11 @@ Categories used for CareCommunciation messages.
   "resourceType" : "ValueSet",
   "id" : "ehealth-carecommunication-category",
   "url" : "http://ehealth.sundhed.dk/vs/ehealth-carecommunication-category",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "EhealthCareCommunicationCategoryVS",
   "title" : "eHealth CareCommunication Categories",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

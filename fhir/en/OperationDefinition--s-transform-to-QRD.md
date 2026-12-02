@@ -1,4 +1,4 @@
-# Transform to QRD - eHealth Infrastructure v11.0.6
+# Transform to QRD - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-transform-to-QRD | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:transform-to-QRD |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-transform-to-QRD | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:transform-to-QRD |
 
  
 Transforms a FHIR QuestionnaireResponse (ehealth-questionnaireresponse profile) resource to a DK-HL7 Questionnaire Response Document (QRD) XML document. The input FHIR Bundle contains FHIR Composition (ehealth-composition profile) resource referencing a FHIR QuestionnaireResponse resource. a FHIR Questionnaire resource. The bundle must also contain a FHIR DocumentReference containing a QFDD xml file (base64 encoded)The returned FHIR DocumentReference contains the QRD XML document adhering to the DK-HL7 Questionnaire Response Document profile. 
@@ -23,12 +23,12 @@ Transforms a FHIR QuestionnaireResponse (ehealth-questionnaireresponse profile) 
   "resourceType" : "OperationDefinition",
   "id" : "-s-transform-to-QRD",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-transform-to-QRD",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "transform-to-QRD",
   "title" : "Transform to QRD",
   "status" : "active",
   "kind" : "operation",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

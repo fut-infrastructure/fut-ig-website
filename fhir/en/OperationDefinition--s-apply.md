@@ -1,4 +1,4 @@
-# Create a careplan - eHealth Infrastructure v11.0.6
+# Create a careplan - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-apply | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:apply |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-apply | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:apply |
 
  
 Create a careplan with service requests for a specific episodeOfCare using the PlanDefinition as a template. If using POST the operation will persist resources and return the careplan. If using GET the operation will return transient resources in a transaction bundle. The bundle with transient careplan and servicerequest resources can then be modified before being persisted using a FHIR transaction. 
@@ -23,12 +23,12 @@ Create a careplan with service requests for a specific episodeOfCare using the P
   "resourceType" : "OperationDefinition",
   "id" : "-s-apply",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-apply",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "apply",
   "title" : "Create a careplan",
   "status" : "active",
   "kind" : "operation",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

@@ -1,4 +1,4 @@
-# measurement - eHealth Infrastructure v11.0.6
+# measurement - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/CapabilityStatement/measurement | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/CapabilityStatement/measurement | *Version*:11.0.7 |
 | Active as of 2026-10-16 | *Computable Name*:measurement |
 
  [Raw OpenAPI-Swagger Definition file](../measurement.openapi.json) | [Download](../measurement.openapi.json) 
@@ -22,7 +22,7 @@
   "resourceType" : "CapabilityStatement",
   "id" : "measurement",
   "url" : "http://ehealth.sundhed.dk/fhir/CapabilityStatement/measurement",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "measurement",
   "status" : "active",
   "date" : "2026-10-16T09:33:32.963+00:00",

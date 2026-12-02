@@ -1,4 +1,4 @@
-# Questionnaire Item Significance Indicator - eHealth Infrastructure v11.0.6
+# Questionnaire Item Significance Indicator - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/cs/questionnaire-item-significance-indicator | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/cs/questionnaire-item-significance-indicator | *Version*:11.0.7 |
 | Active as of 2021-09-16 | *Computable Name*:QuestionnaireItemSignificanceIndicator |
 
  
@@ -31,7 +31,7 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "ehealth-questionnaire-item-significance-indicator",
   "url" : "http://ehealth.sundhed.dk/cs/questionnaire-item-significance-indicator",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "QuestionnaireItemSignificanceIndicator",
   "title" : "Questionnaire Item Significance Indicator",
   "status" : "active",

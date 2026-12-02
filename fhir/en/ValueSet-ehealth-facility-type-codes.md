@@ -1,4 +1,4 @@
-# Facility Type Codes - eHealth Infrastructure v11.0.6
+# Facility Type Codes - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/vs/facility-type-codes | *Version*:11.0.6 |
+| *Official URL*:http://ehealth.sundhed.dk/vs/facility-type-codes | *Version*:11.0.7 |
 | Active as of 2019-02-08 | *Computable Name*:FacilityTypeCodes |
 
  
@@ -37,7 +37,7 @@ Allowed value set for healthcare facility type code represents the type of organ
   "resourceType" : "ValueSet",
   "id" : "ehealth-facility-type-codes",
   "url" : "http://ehealth.sundhed.dk/vs/facility-type-codes",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "FacilityTypeCodes",
   "title" : "Facility Type Codes",
   "status" : "active",

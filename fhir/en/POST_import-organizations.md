@@ -1,4 +1,4 @@
-# POST Import Organizations - eHealth Infrastructure v11.0.6
+# POST Import Organizations - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **POST Import Organizations**

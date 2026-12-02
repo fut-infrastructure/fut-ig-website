@@ -1,4 +1,4 @@
-# Fetch patient GDPR - eHealth Infrastructure v11.0.6
+# Fetch patient GDPR - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-fetch-patient-gdpr | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:fetch-patient-gdpr |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-fetch-patient-gdpr | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:fetch-patient-gdpr |
 
  
 
@@ -46,12 +46,12 @@ None. This report returns a single JSon file.
   "resourceType" : "OperationDefinition",
   "id" : "-s-fetch-patient-gdpr",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-fetch-patient-gdpr",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "fetch-patient-gdpr",
   "title" : "Fetch patient GDPR",
   "status" : "active",
   "kind" : "operation",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

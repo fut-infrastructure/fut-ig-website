@@ -1,4 +1,4 @@
-# Systematic Service Event Tables - eHealth Infrastructure v11.0.6
+# Systematic Service Event Tables - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **Systematic Service Event Tables**

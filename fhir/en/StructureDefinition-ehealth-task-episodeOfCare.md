@@ -1,4 +1,4 @@
-# EpisodeOfCare - eHealth Infrastructure v11.0.6
+# EpisodeOfCare - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-task-episodeOfCare | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:ehealth-task-episodeOfCare |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-task-episodeOfCare | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:ehealth-task-episodeOfCare |
 
 **Context of Use**
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-task-epis
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-task-episodeOfCare",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-task-episodeOfCare",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "ehealth-task-episodeOfCare",
   "title" : "EpisodeOfCare",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

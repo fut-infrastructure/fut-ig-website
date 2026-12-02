@@ -1,4 +1,4 @@
-# POST Binary Expunge - eHealth Infrastructure v11.0.6
+# POST Binary Expunge - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **POST Binary Expunge**

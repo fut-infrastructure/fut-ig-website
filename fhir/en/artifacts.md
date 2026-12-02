@@ -1,4 +1,4 @@
-# Artifacts Summary - eHealth Infrastructure v11.0.6
+# Artifacts Summary - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * **Artifacts Summary**

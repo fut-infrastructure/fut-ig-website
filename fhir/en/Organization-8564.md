@@ -1,4 +1,4 @@
-# Organization/8564 - eHealth Infrastructure v11.0.6
+# Organization/8564 - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

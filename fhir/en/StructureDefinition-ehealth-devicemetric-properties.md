@@ -1,4 +1,4 @@
-# Properties - eHealth Infrastructure v11.0.6
+# Properties - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-devicemetric-properties | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:ehealth-devicemetric-properties |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-devicemetric-properties | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:ehealth-devicemetric-properties |
 
 Properties of this device. Properties are static by nature whereas qualities are dynamic and may change during the life cycle or calibration cycle of a device.
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](../StructureDefinition-ehealth-devicemet
   "resourceType" : "StructureDefinition",
   "id" : "ehealth-devicemetric-properties",
   "url" : "http://ehealth.sundhed.dk/fhir/StructureDefinition/ehealth-devicemetric-properties",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "ehealth-devicemetric-properties",
   "title" : "Properties",
   "status" : "active",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",

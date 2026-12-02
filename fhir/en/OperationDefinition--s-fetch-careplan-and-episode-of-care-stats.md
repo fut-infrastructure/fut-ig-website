@@ -1,4 +1,4 @@
-# Fetch careplan and episode of care stats - eHealth Infrastructure v11.0.6
+# Fetch careplan and episode of care stats - eHealth Infrastructure v11.0.7
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-fetch-careplan-and-episode-of-care-stats | *Version*:11.0.6 |
-| Active as of 2026-12-01 | *Computable Name*:fetch-careplan-and-episode-of-care-stats |
+| *Official URL*:http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-fetch-careplan-and-episode-of-care-stats | *Version*:11.0.7 |
+| Active as of 2026-12-02 | *Computable Name*:fetch-careplan-and-episode-of-care-stats |
 
  
 
@@ -70,12 +70,12 @@ The ConditionCode is a Fhir CodeableConcept. See the implementation guide for de
   "resourceType" : "OperationDefinition",
   "id" : "-s-fetch-careplan-and-episode-of-care-stats",
   "url" : "http://ehealth.sundhed.dk/fhir/OperationDefinition/-s-fetch-careplan-and-episode-of-care-stats",
-  "version" : "11.0.6",
+  "version" : "11.0.7",
   "name" : "fetch-careplan-and-episode-of-care-stats",
   "title" : "Fetch careplan and episode of care stats",
   "status" : "active",
   "kind" : "operation",
-  "date" : "2026-12-01T08:48:26+00:00",
+  "date" : "2026-12-02T13:08:23+00:00",
   "publisher" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
   "contact" : [{
     "name" : "Den telemedicinske infrastruktur (eHealth Infrastructure)",
